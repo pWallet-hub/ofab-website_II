@@ -25,44 +25,37 @@ import { IoTime } from "react-icons/io5";
 import { getRecentBlogs } from '../../data/blogData';
 
 
+// Shared hero overlay used by every slide
+const HeroText = ({ children }) => (
+  <div className='style'>
+    <div className='hero-inner'>
+      <span className='hero-pill'>
+        <i className='hero-dot' />
+        Open Forum on Agricultural Biotechnology
+      </span>
 
-const text1 = (
-  <div className='style' >
-    <div className='story-head'>
-      <h3 >OFAB RWANDA CHAPTER</h3>
-    </div>
-    <div className='story-content1'>
-      <p>OFAB RWANDA CHAPTER is committed to promoting public understanding of Agricultural Biotechnology and its potential to increase farmer’s productivity,protect the environment,improve nutrition and enhance security.
-        
-      </p>
+      <h3 className='hero-title'>OFAB RWANDA CHAPTER</h3>
+      <p className='hero-desc'>{children}</p>
     </div>
   </div>
+);
+
+const text1 = (
+  <HeroText>
+    OFAB RWANDA CHAPTER is committed to promoting public understanding of Agricultural Biotechnology and its potential to increase farmer’s productivity,protect the environment,improve nutrition and enhance security.
+  </HeroText>
 );
 
 const text2 = (
-  <div className='style' >
-    <div className='story-head'>
-      <h3 >OFAB RWANDA CHAPTER</h3>
-    </div>
-    <div className='story-content1'>
-      <p>OFAB RWANDA CHAPTER help in establish and manage a range of platforms to enhance understanding of biotechnology in agriculture productivity in Rwanda.
-        
-      </p>
-    </div>
-  </div>
+  <HeroText>
+    OFAB RWANDA CHAPTER help in establish and manage a range of platforms to enhance understanding of biotechnology in agriculture productivity in Rwanda.
+  </HeroText>
 );
 
 const text3 = (
-  <div className='style' >
-    <div className='story-head'>
-      <h3 >OFAB RWANDA CHAPTER</h3>
-    </div>
-    <div className='story-content1'>
-      <p>OFAB RWANDA CHAPTER inform policy decision making processes on matter of agricultural biotechnology thought provision of factual well researched and scientific information .
-        
-      </p>
-    </div>
-  </div>
+  <HeroText>
+    OFAB RWANDA CHAPTER inform policy decision making processes on matter of agricultural biotechnology thought provision of factual well researched and scientific information .
+  </HeroText>
 );
 
 const images = [
@@ -172,7 +165,7 @@ export default function Home() {
           </div>
         </div >
       </div>
-      <div className='about1 animate-on-scroll'>
+      <div className='about1 animate-on-scroll' id='promise'>
         <h1 className='section-title'>OUR PROMISE</h1>
         <div className='about'>
           <iframe
@@ -231,7 +224,7 @@ export default function Home() {
         </div>
       </div>
     
-      <div className='c animate-on-scroll'>
+      <div className='c animate-on-scroll' id='contact'>
         <h1 className='section-title'>Contact Us</h1>
         <div className='contact1'>
         <div className='contact animate-on-scroll' style={{ animationDelay: '0.2s' }}>
