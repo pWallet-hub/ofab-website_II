@@ -8,14 +8,14 @@ import BlogCard from '../../components/Card/BlogCard'
 import happy from '../../assets/slide2.jpeg'
 import woman from '../../assets/slide1.jpeg'
 import info from '../../assets/slide3.jpeg'
-import group from '../../assets/DSC_2210.jpg'
+import group from '../../assets/shimo.jpg'
 
 import suc1 from '../../assets/suc1.jpg'
 import suc2 from '../../assets/suc2.jpg'
 import suc3 from '../../assets/suc3.jpg'
 
-import { FaFlask } from "react-icons/fa";
-import { FaVideo } from "react-icons/fa";
+import { Link } from 'react-router-dom';
+import { FaArrowRight, FaBookOpen, FaCheckCircle, FaFlask, FaUsers, FaVideo } from "react-icons/fa";
 import { HiOutlineSpeakerphone } from "react-icons/hi";
 import { useEffect, useState } from 'react';
 import { BeatLoader } from 'react-spinners';
@@ -151,143 +151,195 @@ export default function Home() {
           <p>We engage stakeholders, including Policymakers, Farmers, Civil Society Organizations, and others, to raise awareness and appreciation of Agriculture Biotechnology's benefits to Rwanda's food system.</p>
         </div>
       </div>
-      <div className='about-goals animate-on-scroll'>
-        <h1 className='section-title'>ABOUT US</h1>
-
-        <div className='about'>
-
-          <div className='about-text animate-on-scroll' style={{ animationDelay: '0.2s' }}>
-            <p>OFAB is an informative platform that brings together  stakeholders in the field of Biotechnology  and the public to enable interactions, sharing, and exchange of knowledge, experiences, contacts, and exploring new avenues of bringing the  benefits of biotechnology to the Agricultural sector.</p>
-          </div>
-           <div className="image-container animate-on-scroll" style={{ animationDelay: '0.4s' }}>
-            <img className='about-img' src={group} alt="Description of image" />
-
-          </div>
-        </div >
-      </div>
-      <div className='about1 animate-on-scroll' id='promise'>
-        <h1 className='section-title'>OUR PROMISE</h1>
-        <div className='about'>
-          <iframe
-            className='about-video animate-on-scroll'
-            style={{ animationDelay: '0.2s' }}
-            src="https://www.youtube.com/embed/BBWriPCPzOA"
-            title="YouTube video player"
-            frameBorder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen>
-          </iframe>
-          <div className='about-text animate-on-scroll' style={{ animationDelay: '0.4s' }}>
-            <p className="justified-text">We believe that use of appropriate technology can improve agricultural productivity in Africa. We support farmers  in Africa and especially smallholder farmers in their  quest  for access to the best agricultural technology.  Better access to agricultural technologies will boost  the productivity of smallholder farmers</p>
-          </div>
-        </div>
-      </div>
-      <div className='success-story animate-on-scroll'>
-        <h1 className='success-title'>SUCCESS STORIES</h1>
-        <div className='story-container'>
-          {stories.map((story, index) => (
-            <SuccessStoryCard
-              key={index}
-              story={story}
-              className={`${index % 2 === 0 ? 'white-background' : 'green-background'} animate-on-scroll`}
-              style={{ animationDelay: `${index * 0.2}s` }}
+      <section className='about-section-band' aria-labelledby='about-heading'>
+        <div className='about-goals'>
+          <div className='about-visual animate-on-scroll'>
+            <img
+              className='about-hero-image'
+              src={group}
+              alt="OFAB Rwanda agricultural biotechnology stakeholders"
             />
-          ))}
+            <div className='about-image-badge'>
+              <span className='about-badge-icon'><FaFlask /></span>
+              <strong>OFAB Rwanda</strong>
+              <span>Knowledge sharing</span>
+            </div>
+          </div>
+
+          <div className='home-about-content'>
+            <span className='about-kicker'><i aria-hidden='true' />About Us</span>
+            <h1 id='about-heading' className='about-heading'>Open Forum on Agricultural Biotechnology</h1>
+
+            <div className='about-feature-card animate-on-scroll' style={{ animationDelay: '0.2s' }}>
+              <div className='about-feature-image'>
+                <img src={info} alt="" />
+              </div>
+              <div className='about-feature-copy'>
+                <p>OFAB is an informative platform that brings together stakeholders in the field of Biotechnology and the public to enable interactions, sharing, and exchange of knowledge, experiences, contacts, and exploring new avenues of bringing the benefits of biotechnology to the Agricultural sector.</p>
+                <span>OFAB Rwanda Chapter</span>
+              </div>
+            </div>
+
+            <div className='about-feature-list'>
+              <div className='about-feature-item'>
+                <span className='about-feature-icon'><FaUsers /></span>
+                <div>
+                  <h2>Stakeholder Engagement</h2>
+                  <p>Bringing biotechnology stakeholders and the public together.</p>
+                </div>
+              </div>
+              <div className='about-feature-item'>
+                <span className='about-feature-icon'><FaBookOpen /></span>
+                <div>
+                  <h2>Knowledge Exchange</h2>
+                  <p>Encouraging interaction, experience sharing, and new ideas.</p>
+                </div>
+              </div>
+            </div>
+
+            <div className='about-divider' />
+            <div className='about-bottom'>
+              <div className='about-check-list'>
+                <span><FaCheckCircle /> Knowledge and experience sharing</span>
+                <span><FaCheckCircle /> Benefits for the agricultural sector</span>
+              </div>
+              <Link to='/who-we-are' className='about-cta'>
+                More About Us
+                <span className='about-cta-icon'><FaArrowRight /></span>
+              </Link>
+            </div>
+          </div>
         </div>
-      </div>
-      <div className='success-story1 animate-on-scroll'>
-        <h1 className='section-title'>LATEST NEWS & UPDATES</h1>
-        <div className='story-container12'>
-        {loading ? (
-        <div className='loading-container'>
-        <BeatLoader color="#239E36" size={40} />
-      </div>
-      ) : (
-        <div className='active-info3'>
-          {blogs && blogs
-            .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
-            .slice(0, 4)
-            .map((blog, index) => (
-              <BlogCard
+      </section>
+      <section className='promise-section-band' id='promise' aria-labelledby='promise-heading'>
+        <div className='about1 animate-on-scroll'>
+          <h1 id='promise-heading' className='section-title'>OUR PROMISE</h1>
+          <div className='about'>
+            <iframe
+              className='about-video animate-on-scroll'
+              style={{ animationDelay: '0.2s' }}
+              src="https://www.youtube.com/embed/BBWriPCPzOA"
+              title="YouTube video player"
+              frameBorder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen>
+            </iframe>
+            <div className='about-text animate-on-scroll' style={{ animationDelay: '0.4s' }}>
+              <p className="justified-text">We believe that use of appropriate technology can improve agricultural productivity in Africa. We support farmers  in Africa and especially smallholder farmers in their  quest  for access to the best agricultural technology.  Better access to agricultural technologies will boost  the productivity of smallholder farmers</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section className='stories-section-band' aria-labelledby='stories-heading'>
+        <div className='success-story animate-on-scroll'>
+          <h1 id='stories-heading' className='success-title'>SUCCESS STORIES</h1>
+          <div className='story-container'>
+            {stories.map((story, index) => (
+              <SuccessStoryCard
                 key={index}
-                image={blog?.mainPhoto}
-                date={blog?.publicationDate}
-                title={blog?.title}
-                excerpt={blog?.articleSummary}
-                link={`/blog-post/${blog?._id}`}
-                className="animate-on-scroll"
-                style={{ animationDelay: `${index * 0.1}s` }}
+                story={story}
+                className={`${index % 2 === 0 ? 'white-background' : 'green-background'} animate-on-scroll`}
+                style={{ animationDelay: `${index * 0.2}s` }}
               />
             ))}
-        </div>
-      )}
-        </div>
-      </div>
-    
-      <div className='c animate-on-scroll' id='contact'>
-        <h1 className='section-title'>Contact Us</h1>
-        <div className='contact1'>
-        <div className='contact animate-on-scroll' style={{ animationDelay: '0.2s' }}>
-          <h4 className='contact-title'>Send Us A Message</h4>
-          <form>
-            <label>
-              <span className='form-name'>Name</span>
-              <input type="text" name="name"/>
-            </label>
-            <label>
-              Email
-              <input type="email" name="email" />
-            </label>
-            <label>
-              Subject
-              <input type="text" name="subject"/>
-            </label>
-            <label>
-              Message
-              <textarea name="message"></textarea>
-            </label>
-            <input type="submit" value="Send Message" id='button' />
-          </form>
-        </div>
-        <div className="vertical-line"></div>
-
-        <div className='address animate-on-scroll' style={{ animationDelay: '0.4s' }}>
-          <div className='location'>
-            <div className='icon'>
-              <a href="https://goo.gl/maps/Kigali">
-              <MdOutlineMyLocation />
-
-              </a>
-            </div>
-            <div className='item'>
-              <h2>Office Location</h2>
-              <p>Rubirizi RAB Station, <br />
-                Kigali-Rwanda</p>
-            </div>
-          </div>
-          <div className='phone'>
-            <div className='icon'>
-            <FaPhone />
-            </div>
-            <div className='item'>
-              <h2>Phone number</h2>
-              <p>(+250) 788 772 201 <br />
-                (+250) 785 855 080</p>
-            </div>
-
-          </div>
-          <div className='time'>
-            <div className='icon'>
-            <IoTime />
-            </div>
-            <div className='item'>
-              <h2>Opening time</h2>
-              <p>Mon - Fri: 9:00 AM - 17:00 PM</p>
-            </div>
           </div>
         </div>
+      </section>
+      <section className='news-section-band' aria-labelledby='news-heading'>
+        <div className='success-story1 animate-on-scroll'>
+          <h1 id='news-heading' className='section-title'>LATEST NEWS & UPDATES</h1>
+          <div className='story-container12'>
+            {loading ? (
+              <div className='loading-container'>
+                <BeatLoader color="#239E36" size={40} />
+              </div>
+            ) : (
+              <div className='active-info3'>
+                {blogs && blogs
+                  .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+                  .slice(0, 4)
+                  .map((blog, index) => (
+                    <BlogCard
+                      key={index}
+                      image={blog?.mainPhoto}
+                      date={blog?.publicationDate}
+                      title={blog?.title}
+                      excerpt={blog?.articleSummary}
+                      link={`/blog-post/${blog?._id}`}
+                      className="animate-on-scroll"
+                      style={{ animationDelay: `${index * 0.1}s` }}
+                    />
+                  ))}
+              </div>
+            )}
+          </div>
         </div>
-      </div>
+      </section>
+
+      <section className='contact-section-band' id='contact' aria-labelledby='contact-heading'>
+        <div className='c animate-on-scroll'>
+          <h1 id='contact-heading' className='section-title'>Contact Us</h1>
+          <div className='contact1'>
+            <div className='contact animate-on-scroll' style={{ animationDelay: '0.2s' }}>
+              <h4 className='contact-title'>Send Us A Message</h4>
+              <form>
+                <label>
+                  <span className='form-name'>Name</span>
+                  <input type="text" name="name"/>
+                </label>
+                <label>
+                  Email
+                  <input type="email" name="email" />
+                </label>
+                <label>
+                  Subject
+                  <input type="text" name="subject"/>
+                </label>
+                <label>
+                  Message
+                  <textarea name="message"></textarea>
+                </label>
+                <input type="submit" value="Send Message" id='button' />
+              </form>
+            </div>
+            <div className="vertical-line"></div>
+
+            <div className='address animate-on-scroll' style={{ animationDelay: '0.4s' }}>
+              <div className='location'>
+                <div className='icon'>
+                  <a href="https://goo.gl/maps/Kigali">
+                    <MdOutlineMyLocation />
+                  </a>
+                </div>
+                <div className='item'>
+                  <h2>Office Location</h2>
+                  <p>Rubirizi RAB Station, <br />
+                    Kigali-Rwanda</p>
+                </div>
+              </div>
+              <div className='phone'>
+                <div className='icon'>
+                  <FaPhone />
+                </div>
+                <div className='item'>
+                  <h2>Phone number</h2>
+                  <p>(+250) 788 772 201 <br />
+                    (+250) 785 855 080</p>
+                </div>
+              </div>
+              <div className='time'>
+                <div className='icon'>
+                  <IoTime />
+                </div>
+                <div className='item'>
+                  <h2>Opening time</h2>
+                  <p>Mon - Fri: 9:00 AM - 17:00 PM</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
