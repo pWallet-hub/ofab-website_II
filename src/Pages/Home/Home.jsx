@@ -17,7 +17,7 @@ import suc3 from '../../assets/suc3.jpg'
 import { Link } from 'react-router-dom';
 import { FaArrowRight, FaBookOpen, FaCheckCircle, FaFlask, FaUsers, FaVideo } from "react-icons/fa";
 import { HiOutlineSpeakerphone } from "react-icons/hi";
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { BeatLoader } from 'react-spinners';
 import { MdOutlineMyLocation } from "react-icons/md";
 import { FaPhone } from "react-icons/fa6";
@@ -95,7 +95,7 @@ export default function Home() {
   const [blogs, setBlogs] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  const GetBlogs = async () => {
+  const GetBlogs = useCallback(async () => {
     try {
       const blogs = await getRecentBlogs(4);
       setBlogs(blogs);
@@ -104,15 +104,22 @@ export default function Home() {
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
     GetBlogs();
+  }, [GetBlogs]);
 
-    // Modern scroll animations
+  useEffect(() => {
+    const animatedElements = document.querySelectorAll('.animate-on-scroll:not(.animate-in)');
+    if (!('IntersectionObserver' in window)) {
+      animatedElements.forEach(element => element.classList.add('animate-in'));
+      return;
+    }
+
     const observerOptions = {
-      threshold: 0.1,
-      rootMargin: '0px 0px -50px 0px'
+      threshold: 0.02,
+      rootMargin: '0px 0px 220px 0px'
     };
 
     const observer = new IntersectionObserver((entries) => {
@@ -123,29 +130,27 @@ export default function Home() {
       });
     }, observerOptions);
 
-    // Observe all sections for animations
-    const animatedElements = document.querySelectorAll('.animate-on-scroll');
     animatedElements.forEach(element => observer.observe(element));
 
     return () => observer.disconnect();
-  }, []);
+  }, [blogs]);
 
   return (
     <div className='home'>
       <SlideShow images={images} />
-      <div className='card-container animate-on-scroll'>
-        <div className='card animate-on-scroll' style={{ animationDelay: '0.1s' }}>
+      <div className='card-container'>
+        <div className='card animate-on-scroll' style={{ transitionDelay: '0.03s' }}>
           <div className='log'><FaFlask /></div>
           <h1>Biotech Research Outreach</h1>
           <p>We play an important role in raising awareness and understanding of different Agricultural Biotechnology solutions.</p>
         </div>
 
-        <div className='card1 animate-on-scroll' style={{ animationDelay: '0.3s' }}>
+        <div className='card1 animate-on-scroll' style={{ transitionDelay: '0.06s' }}>
           <div className='log1'><FaVideo /></div>
           <h1>Media Engagement</h1>
           <p>We work with the media to promote accurate, fact-based, and scientific reporting. The forum also demystifies misinformation about Agriculture Biotechnology.</p>
         </div>
-        <div className='card animate-on-scroll' style={{ animationDelay: '0.5s' }}>
+        <div className='card animate-on-scroll' style={{ transitionDelay: '0.09s' }}>
           <div className='log'><HiOutlineSpeakerphone /></div>
           <h1>Public Engagement & Awareness</h1>
           <p>We engage stakeholders, including Policymakers, Farmers, Civil Society Organizations, and others, to raise awareness and appreciation of Agriculture Biotechnology's benefits to Rwanda's food system.</p>
@@ -166,11 +171,11 @@ export default function Home() {
             </div>
           </div>
 
-          <div className='home-about-content'>
+          <div className='home-about-content animate-on-scroll'>
             <span className='about-kicker'><i aria-hidden='true' />About Us</span>
             <h1 id='about-heading' className='about-heading'>Open Forum on Agricultural Biotechnology</h1>
 
-            <div className='about-feature-card animate-on-scroll' style={{ animationDelay: '0.2s' }}>
+            <div className='about-feature-card animate-on-scroll' style={{ transitionDelay: '0.04s' }}>
               <div className='about-feature-image'>
                 <img src={info} alt="" />
               </div>
@@ -217,14 +222,14 @@ export default function Home() {
           <div className='about'>
             <iframe
               className='about-video animate-on-scroll'
-              style={{ animationDelay: '0.2s' }}
+              style={{ transitionDelay: '0.04s' }}
               src="https://www.youtube.com/embed/BBWriPCPzOA"
               title="YouTube video player"
               frameBorder="0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen>
             </iframe>
-            <div className='about-text animate-on-scroll' style={{ animationDelay: '0.4s' }}>
+            <div className='about-text animate-on-scroll' style={{ transitionDelay: '0.08s' }}>
               <p className="justified-text">We believe that use of appropriate technology can improve agricultural productivity in Africa. We support farmers  in Africa and especially smallholder farmers in their  quest  for access to the best agricultural technology.  Better access to agricultural technologies will boost  the productivity of smallholder farmers</p>
             </div>
           </div>
@@ -239,7 +244,7 @@ export default function Home() {
                 key={index}
                 story={story}
                 className={`${index % 2 === 0 ? 'white-background' : 'green-background'} animate-on-scroll`}
-                style={{ animationDelay: `${index * 0.2}s` }}
+                style={{ transitionDelay: `${index * 0.08}s` }}
               />
             ))}
           </div>
@@ -267,7 +272,7 @@ export default function Home() {
                       excerpt={blog?.articleSummary}
                       link={`/blog-post/${blog?._id}`}
                       className="animate-on-scroll"
-                      style={{ animationDelay: `${index * 0.1}s` }}
+                      style={{ transitionDelay: `${index * 0.05}s` }}
                     />
                   ))}
               </div>
@@ -280,7 +285,7 @@ export default function Home() {
         <div className='c animate-on-scroll'>
           <h1 id='contact-heading' className='section-title'>Contact Us</h1>
           <div className='contact1'>
-            <div className='contact animate-on-scroll' style={{ animationDelay: '0.2s' }}>
+            <div className='contact animate-on-scroll' style={{ transitionDelay: '0.04s' }}>
               <h4 className='contact-title'>Send Us A Message</h4>
               <form>
                 <label>
@@ -304,7 +309,7 @@ export default function Home() {
             </div>
             <div className="vertical-line"></div>
 
-            <div className='address animate-on-scroll' style={{ animationDelay: '0.4s' }}>
+            <div className='address animate-on-scroll' style={{ transitionDelay: '0.08s' }}>
               <div className='location'>
                 <div className='icon'>
                   <a href="https://goo.gl/maps/Kigali">

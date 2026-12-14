@@ -1,7 +1,7 @@
 /* eslint-disable react/prop-types */
 import './SuccessStoryCard.css';
 
-const SuccessStoryCard = ({ story }) => {
+const SuccessStoryCard = ({ story, className = '', style }) => {
   const handleClick = () => {
     if (story.link) {
       window.open(story.link, '_blank', 'noopener,noreferrer');
@@ -10,7 +10,8 @@ const SuccessStoryCard = ({ story }) => {
 
   return (
     <div
-      className="story-card"
+      className={`story-card ${className}`.trim()}
+      style={style}
       onClick={handleClick}
       role="button"
       tabIndex={0}

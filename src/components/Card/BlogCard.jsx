@@ -26,9 +26,9 @@ import { Link } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import './BlogCard.css';
 
-function BlogCard({ image, date, title, link, author }) {
+function BlogCard({ image, date, title, link, author, className = '', style }) {
   return (
-    <div className='blog-card'>
+    <div className={`blog-card ${className}`.trim()} style={style}>
       <div className='blog-card-images'>
         <img src={image} alt={title} className='blog-card-img' />
        
@@ -54,6 +54,8 @@ BlogCard.propTypes = {
   link: PropTypes.string.isRequired,
   id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
   author: PropTypes.string,
+  className: PropTypes.string,
+  style: PropTypes.object,
 };
 
 export default BlogCard;
