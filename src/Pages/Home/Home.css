@@ -5,10 +5,14 @@
   scroll-behavior: smooth;
 } */
 
+:root {
+  --hero-accent: #7ae150; /* lime from the reference; use #239E36 for your brand green */
+}
+
 .home {
   background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
   overflow-x: hidden;
-  margin-top: 90px; /* Account for compact fixed header */
+  margin-top: 0; /* hero sits under the transparent fixed header */
 }
 
 .section-title {
@@ -45,27 +49,133 @@
   transform: translateY(0);
 }
 
-/* Optimized Hero Section */
-.style {
-  color: white;
-  font-size: clamp(1.5rem, 4vw, 2.5rem);
-  padding: 2rem 1rem;
-  background: linear-gradient(135deg, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.4));
-  width: 100%;
-  height: 70vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  text-align: center;
-  backdrop-filter: blur(2px);
-  margin-top: -90px; /* Offset the home margin */
-  padding-top: 110px; /* Add padding to account for compact header */
+/* ===== Hero (slide overlay) ===== */
+.slide-container {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
 }
-/* .timer p{
-  font-size: 1.5rem;
+
+.slide-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.slide-background.is-active {
+  opacity: 1;
+}
+
+.slide-container .react-slideshow-container {
+  position: relative;
+  z-index: 1;
+}
+
+.each-slide {
+  position: relative;
+  min-height: 620px;
+  background: transparent;
+}
+
+.style {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+  margin-top: 0;
+  padding: 110px clamp(1.25rem, 8vw, 10rem) 3rem;
+  display: flex;
+  align-items: flex-end;      /* content sits low-left like the reference */
+  text-align: left;
+  color: #fff;
+  background: transparent;
+  box-sizing: border-box;
+}
+
+.hero-inner {
+  width: 100%;
+  max-width: 1050px;
+}
+
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(6px);
+  font-size: 0.85rem;
   font-weight: 500;
-  color: #239E36;
-} */
+  margin-bottom: 1.25rem;
+}
+
+.hero-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--hero-accent);
+}
+
+.hero-title {
+  margin: 0 0 1rem;
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+
+.hero-desc {
+  max-width: 640px;
+  margin: 0;
+  font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.each-slide.is-active .hero-pill {
+  animation: hero-content-enter 0.6s ease-out 0.05s both;
+}
+
+.each-slide.is-active .hero-title {
+  animation: hero-content-enter 0.6s ease-out 0.16s both;
+}
+
+.each-slide.is-active .hero-desc {
+  animation: hero-content-enter 0.6s ease-out 0.27s both;
+}
+
+@keyframes hero-content-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .each-slide.is-active .hero-pill,
+  .each-slide.is-active .hero-title,
+  .each-slide.is-active .hero-desc {
+    animation: none;
+  }
+}
+
+/* keep anchor targets clear of the fixed header */
+#promise, #contact {
+  scroll-margin-top: 100px;
+}
 
 /* Enhanced Modern Card Styles */
 .card-container {
@@ -325,17 +435,6 @@
   font-family: sans-serif;
 }
 
-.story-content1 {
-  font-size: 1rem;
-  font-weight: 400;
-  color: #FFFFFF;
-  text-align: justify;
-  margin: 0 auto;
-  max-width: 700px;
-  line-height: 1.6;
-  opacity: 0.95;
-}
-
 /* Compact Latest News Section */
 .success-story1 {
   margin: 2.5rem auto;
@@ -582,13 +681,16 @@
 /* Responsive Design */
 @media only screen and (max-width: 768px) {
   .home {
-    margin-top: 60px; /* Much smaller since contact bar is hidden */
+    margin-top: 0;
+  }
+
+  .each-slide {
+    min-height: 520px;
   }
 
   .style {
-    margin-top: -60px;
-    padding-top: 80px;
-    height: 60vh;
+    margin-top: 0;
+    padding: 80px 1.25rem 2rem;
   }
 
   .card-container {
@@ -614,11 +716,6 @@
 
   .log, .log1 {
     font-size: 2.5rem;
-  }
-
-  .story-content1 {
-    margin: 0 0.5rem;
-    font-size: 0.9rem;
   }
 
   .about-goals {
@@ -732,14 +829,16 @@
 
 @media (max-width: 480px) {
   .home {
-    margin-top: 55px; /* Very compact since contact bar is hidden */
+    margin-top: 0;
   }
 
   .style {
-    margin-top: -55px;
-    padding-top: 75px;
-    height: 55vh;
-    font-size: 1.125rem;
+    margin-top: 0;
+    padding: 75px 1rem 1.5rem;
+  }
+
+  .hero-pill {
+    font-size: 0.75rem;
   }
 
   .section-title {

@@ -1,30 +1,53 @@
-
 // Header.jsx
 import { useState, useEffect } from 'react'
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import Sidebar from './Sidebar'
-import { Phone, Mail, MapPin, Menu } from "lucide-react";
-import { FaFacebookF, FaTwitter, FaLinkedin } from "react-icons/fa";
+import { Menu, ArrowRight } from "lucide-react";
 import image from "../assets/ofab_new.jpg";
 
 import './Header.css';
+
+const navLinks = [
+  { path: '/', label: 'Home' },
+  { path: '/who-we-are', label: 'About Us' },
+  { path: '/activities', label: 'Activities' },
+  { path: '/News', label: 'News' },
+  { path: '/media', label: 'Gallery' },
+  { path: '/register', label: 'OMAs' },
+];
 
 function Header() {
   const [sidebarOpener, setSidebarOpener] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
   const location = useLocation();
+  const navigate = useNavigate();
+
+  const isHome = location.pathname === '/';
+  const headerState = isHome && !isScrolled ? 'transparent' : 'solid';
 
   const handleMenuClick = () => {
     setSidebarOpener(!sidebarOpener);
   }
 
-  // Handle scroll effect
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+  // Smooth-scroll to the Contact section on Home (navigate there first if needed)
+  const handleContactClick = (e) => {
+    e.preventDefault();
+    const scrollToContact = () => {
+      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
     };
+    if (isHome) {
+      scrollToContact();
+    } else {
+      navigate('/');
+      setTimeout(scrollToContact, 400);
+    }
+  };
 
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 50);
+
+    handleScroll();
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -35,39 +58,7 @@ function Header() {
   }, [location]);
 
   return (
-    <header className={`modern-header ${isScrolled ? 'scrolled' : ''}`}>
-      {/* Top Contact Bar */}
-      <div className='contact-bar'>
-        <div className='contact-container'>
-          <div className='contact-info_container'>
-            <div className='contact-item'>
-              <Phone className='contact-icon' />
-              <div>+250 788 772 201</div>
-            </div>
-            <div className='contact-item'>
-              <Mail className='contact-icon' />
-              <div>ofabrwanda@gmail.com</div>
-            </div>
-            <div className='contact-item'>
-              <MapPin className='contact-icon' />
-              <span>Kigali, Rwanda</span>
-            </div>
-          </div>
-          <div className='social-links'>
-            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className='social-link'>
-              <FaFacebookF />
-            </a>
-            <a href="https://twitter.com/OfabRwanda" target="_blank" rel="noopener noreferrer" className='social-link'>
-              <FaTwitter />
-            </a>
-            <a href="https://www.linkedin.com/company/ofab-rwanda/" target="_blank" rel="noopener noreferrer" className='social-link'>
-              <FaLinkedin />
-            </a>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Navigation */}
+    <header className={`modern-header ${headerState}`}>
       <div className='main-nav'>
         <div className='nav-container'>
           {/* Logo */}
@@ -84,47 +75,38 @@ function Header() {
           {/* Desktop Navigation */}
           <nav className='desktop-nav'>
             <ul className='nav-menu'>
-              <li className='nav-item'>
-                <Link to="/" className={`nav-link ${location.pathname === '/' ? 'active' : ''}`}>
-                  Home
-                </Link>
-              </li>
-              <li className='nav-item'>
-                <Link to="/who-we-are" className={`nav-link ${location.pathname === '/who-we-are' ? 'active' : ''}`}>
-                  About Us
-                </Link>
-              </li>
-              <li className='nav-item'>
-                <Link to="/activities" className={`nav-link ${location.pathname === '/activities' ? 'active' : ''}`}>
-                  Activities
-                </Link>
-              </li>
-              <li className='nav-item'>
-                <Link to="/News" className={`nav-link ${location.pathname === '/News' ? 'active' : ''}`}>
-                  News
-                </Link>
-              </li>
-              <li className='nav-item'>
-                <Link to="/media" className={`nav-link ${location.pathname === '/media' ? 'active' : ''}`}>
-                  Gallery
-                </Link>
-              </li>
-              <li className='nav-item'>
-                <Link to="/register" className={`nav-link ${location.pathname === '/register' ? 'active' : ''}`}>
-                  OMAs
-                </Link>
-              </li>
+              {navLinks.map((item) => (
+                <li className='nav-item' key={item.path}>
+                  <Link
+                    to={item.path}
+                    className={`nav-link ${location.pathname === item.path ? 'active' : ''}`}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </nav>
 
-          {/* Mobile Menu Button */}
-          <button className='mobile-menu-btn' onClick={handleMenuClick}>
-            <Menu />
-          </button>
+          {/* Right side: Contact button + menu button */}
+          <div className='header-actions'>
+            <a href='/#contact' className='header-contact-btn' onClick={handleContactClick}>
+              Contact Us
+              <span className='header-contact-icon'><ArrowRight size={18} /></span>
+            </a>
+
+            <button
+              className='mobile-menu-btn'
+              onClick={handleMenuClick}
+              aria-label='Open menu'
+            >
+              <Menu />
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Mobile Sidebar */}
+      {/* Sidebar */}
       {sidebarOpener && (
         <Sidebar
           setSidebarOpen={setSidebarOpener}
