@@ -9,6 +9,10 @@
   --hero-accent: #7ae150; /* lime from the reference; use #239E36 for your brand green */
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 .home {
   --page-gutter: 65px;
   background: #fff;
@@ -32,47 +36,139 @@
   bottom: -6px;
   left: 50%;
   transform: translateX(-50%);
-  width: 60px;
+  width: 0; /* draws itself when the section becomes visible */
   height: 3px;
   background: linear-gradient(135deg, #239E36, #16a34a);
   border-radius: 2px;
+  transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.5s;
 }
 
-/* Smooth Animations */
+.animate-in .section-title::after,
+.animate-in.section-title::after {
+  width: 60px;
+}
+
+/* ===== Smooth scroll animations ===== */
+
+/* Base state: hidden, slightly lowered. Uses `translate`/`scale` (not `transform`)
+   so existing hover transforms keep working. */
 .home .animate-on-scroll {
+  --delay: 0s;
   opacity: 0;
-  transform: translateY(12px);
-  transition: opacity 0.38s ease, transform 0.38s cubic-bezier(0.4, 0, 0.2, 1);
+  translate: 0 40px;
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    translate 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background-color 0.3s ease;
+  transition-delay: var(--delay), var(--delay), var(--delay), 0s, 0s, 0s;
+  will-change: opacity, translate;
 }
 
+/* Direction variants */
+.home .animate-on-scroll[data-anim='left']  { translate: -60px 0; }
+.home .animate-on-scroll[data-anim='right'] { translate: 60px 0; }
+.home .animate-on-scroll[data-anim='zoom']  { translate: 0 24px; scale: 0.95; }
+
+/* Visible state */
 .home .animate-on-scroll.animate-in {
   opacity: 1;
-  transform: translateY(0);
+  translate: 0 0;
+  scale: 1;
+  will-change: auto;
 }
 
-.home .animate-on-scroll .animate-on-scroll {
-  transform: none;
-}
-
-.home .animate-on-scroll :is(h1, h2, h3, h4, p) {
+/* Text and small blocks inside: staggered one after another */
+.home .animate-on-scroll :is(h1, h2, h3, h4, p, .promise-point, .promise-footnote, .about-feature-item, .about-check-list span, .promise-support-image) {
   opacity: 0;
-  transform: translateY(8px);
-  transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
-  transition-delay: 0.03s;
+  translate: 0 22px;
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    translate 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  transition-delay: calc(0.15s + var(--delay, 0s) + var(--i, 0) * 0.09s), calc(0.15s + var(--delay, 0s) + var(--i, 0) * 0.09s), 0s, 0s;
 }
 
-.home .animate-on-scroll.animate-in :is(h1, h2, h3, h4, p) {
+.home .animate-on-scroll.animate-in :is(h1, h2, h3, h4, p, .promise-point, .promise-footnote, .about-feature-item, .about-check-list span, .promise-support-image) {
   opacity: 1;
-  transform: translateY(0);
+  translate: 0 0;
+}
+
+/* Images: gentle zoom-out as they reveal */
+.home .about-hero-image,
+.home .promise-visual > img,
+.home .about-feature-image img {
+  scale: 1.15;
+  transition: scale 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home .animate-on-scroll.animate-in .about-hero-image,
+.home .promise-visual.animate-in > img,
+.home .animate-on-scroll.animate-in .about-feature-image img {
+  scale: 1;
+}
+
+/* Icons pop in */
+.home .animate-on-scroll .log,
+.home .animate-on-scroll .log1,
+.home .animate-on-scroll .about-feature-icon,
+.home .animate-on-scroll .promise-point-icon {
+  scale: 0.5;
+  transition: scale 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s;
+}
+
+.home .animate-on-scroll.animate-in .log,
+.home .animate-on-scroll.animate-in .log1,
+.home .animate-on-scroll.animate-in .about-feature-icon,
+.home .animate-on-scroll.animate-in .promise-point-icon {
+  scale: 1;
+}
+
+/* Soft floating badge */
+@keyframes soft-float {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -8px; }
+}
+
+.about-image-badge {
+  animation: soft-float 4.5s ease-in-out infinite;
+}
+
+/* Hover polish */
+.promise-point,
+.about-feature-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.promise-point:hover,
+.about-feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.12);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
   .home .animate-on-scroll,
-  .home .animate-on-scroll :is(h1, h2, h3, h4, p) {
+  .home .animate-on-scroll :is(h1, h2, h3, h4, p, .promise-point, .promise-footnote, .about-feature-item, .about-check-list span, .promise-support-image),
+  .home .about-hero-image,
+  .home .promise-visual > img,
+  .home .about-feature-image img,
+  .home .animate-on-scroll .log,
+  .home .animate-on-scroll .log1,
+  .home .animate-on-scroll .about-feature-icon,
+  .home .animate-on-scroll .promise-point-icon {
     opacity: 1;
-    transform: none;
+    translate: none;
+    scale: 1;
     transition: none;
   }
+
+  .about-image-badge { animation: none; }
+  .section-title::after { width: 60px; transition: none; }
 }
 
 /* ===== Hero (slide overlay) ===== */
@@ -523,6 +619,10 @@
   margin-top: 2rem;
 }
 
+.home > .stories-section-band {
+  margin-top: 4rem;
+}
+
 .stories-section-band {
   background:
     linear-gradient(135deg, rgba(15, 23, 42, 0.68), rgba(30, 41, 59, 0.62)),
@@ -804,6 +904,11 @@
   border-radius: 50%;
   background: #10220e;
   color: #fff;
+  transition: transform 0.25s ease;
+}
+
+.about-cta:hover .about-cta-icon {
+  transform: translateX(3px);
 }
 
 .about {
@@ -1352,6 +1457,12 @@
   .item p {
     font-size: 0.85rem;
   }
+
+  /* Side slide-ins become simple fade-ups on small screens (avoids sideways overflow) */
+  .home .animate-on-scroll[data-anim='left'],
+  .home .animate-on-scroll[data-anim='right'] {
+    translate: 0 40px;
+  }
 }
 
 /* Additional Compact Responsive Styles */
@@ -1612,4 +1723,424 @@
 
 .home p {
   text-align: justify;
+}
+
+
+/* =====================================================================
+   TEXT ANIMATIONS: every section moves its text in a different way
+   ---------------------------------------------------------------------
+   Hero ........ words rise out of a mask + glowing title
+   Feature strip headings track-in / skew-in / blur-in, icons bob
+   About ....... words flip up in 3D, copy wipes in, dots pulse
+   Promise ..... words slide in from the right with blur, icons ring
+   Stories ..... typewriter with blinking caret, cards float
+   News ........ letters drop in, then ripple like a wave
+   Contact ..... letters pop with a spin, icons wiggle
+   ===================================================================== */
+
+/* ----- Shared split-text pieces ----- */
+.home .tx-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.home .tx-char {
+  display: inline-block;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* Headings built with SplitText must not be hidden by the generic block fade */
+.home .animate-on-scroll .split {
+  opacity: 1;
+  translate: none;
+  transition: none;
+}
+
+/* ----- 1. HERO: words rise from behind a mask ----- */
+.home .split-rise .tx-word {
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.home .each-slide.is-active .split-rise .tx-char {
+  animation: tx-rise 0.95s cubic-bezier(0.22, 1, 0.36, 1) calc(0.2s + var(--c) * 0.14s) both;
+}
+
+@keyframes tx-rise {
+  from { opacity: 0; transform: translateY(115%) rotate(4deg); }
+  to   { opacity: 1; transform: translateY(0) rotate(0); }
+}
+
+/* Title keeps a soft lime glow breathing after the reveal */
+.each-slide.is-active .hero-title {
+  animation:
+    hero-content-enter 0.6s ease-out 0.16s both,
+    tx-glow-lime 4s ease-in-out 1.6s infinite;
+}
+
+@keyframes tx-glow-lime {
+  0%, 100% { text-shadow: 0 0 0 rgba(122, 225, 80, 0); }
+  50%      { text-shadow: 0 0 28px rgba(122, 225, 80, 0.55); }
+}
+
+/* Pill dot pulses */
+.hero-dot,
+.about-kicker i {
+  animation: tx-dot-pulse 1.8s ease-out infinite;
+}
+
+@keyframes tx-dot-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(122, 225, 80, 0.7); }
+  100% { box-shadow: 0 0 0 10px rgba(122, 225, 80, 0); }
+}
+
+/* Hero paragraph: slow drift so it never feels frozen */
+.each-slide.is-active .hero-desc {
+  animation:
+    hero-content-enter 0.6s ease-out 0.27s both,
+    tx-drift 7s ease-in-out 1.5s infinite;
+}
+
+@keyframes tx-drift {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 6px 0; }
+}
+
+/* ----- 2. FEATURE STRIP: each card heading enters differently ----- */
+.card-container > :nth-child(1).animate-in h1 {
+  animation: tx-track-in 1s cubic-bezier(0.22, 1, 0.36, 1) calc(0.3s + var(--delay, 0s)) both;
+}
+
+.card-container > :nth-child(2).animate-in h1 {
+  animation: tx-skew-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(0.3s + var(--delay, 0s)) both;
+}
+
+.card-container > :nth-child(3).animate-in h1 {
+  animation: tx-focus-in 1s ease-out calc(0.3s + var(--delay, 0s)) both;
+}
+
+@keyframes tx-track-in {
+  from { opacity: 0; letter-spacing: 0.35em; }
+  to   { opacity: 1; letter-spacing: normal; }
+}
+
+@keyframes tx-skew-in {
+  from { opacity: 0; transform: translateX(36px) skewX(-18deg); }
+  to   { opacity: 1; transform: translateX(0) skewX(0); }
+}
+
+@keyframes tx-focus-in {
+  from { opacity: 0; transform: scale(1.35); filter: blur(10px); }
+  to   { opacity: 1; transform: scale(1); filter: blur(0); }
+}
+
+/* Icons bob gently, each at its own pace */
+.home .animate-on-scroll.animate-in .log {
+  animation: tx-bob 3s ease-in-out 1.2s infinite;
+}
+
+.home .animate-on-scroll.animate-in .log1 {
+  animation: tx-bob 3.6s ease-in-out 1.5s infinite;
+}
+
+@keyframes tx-bob {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -6px; }
+}
+
+/* ----- 3. ABOUT: words flip up in 3D ----- */
+.home .split-flip {
+  perspective: 700px;
+}
+
+.home .animate-in .split-flip .tx-char {
+  transform-origin: 50% 100%;
+  animation: tx-flip 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(0.25s + var(--c) * 0.12s) both;
+}
+
+@keyframes tx-flip {
+  from { opacity: 0; transform: rotateX(-100deg) translateY(0.5em); }
+  to   { opacity: 1; transform: rotateX(0) translateY(0); }
+}
+
+/* Intro copy wipes in left to right */
+.home .animate-in .about-feature-copy p {
+  animation: tx-wipe 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.6s both;
+}
+
+@keyframes tx-wipe {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+
+/* Feature items slide up one after another with a small sway */
+.home .animate-in .about-feature-item h2 {
+  animation: tx-sway 5s ease-in-out 2s infinite;
+}
+
+@keyframes tx-sway {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 4px 0; }
+}
+
+/* Check-list items slide in from the right in turn */
+.home .animate-in .about-check-list span {
+  animation: tx-slide-right 0.8s cubic-bezier(0.22, 1, 0.36, 1) calc(0.7s + var(--i, 0) * 0.15s) both;
+}
+
+@keyframes tx-slide-right {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ----- 4. PROMISE: words slide in from the right, out of blur ----- */
+.home .animate-in .split-blur .tx-char {
+  animation: tx-blur-in 1s cubic-bezier(0.22, 1, 0.36, 1) calc(0.25s + var(--c) * 0.14s) both;
+}
+
+@keyframes tx-blur-in {
+  from { opacity: 0; transform: translateX(50px) skewX(-12deg); filter: blur(12px); }
+  to   { opacity: 1; transform: translateX(0) skewX(0); filter: blur(0); }
+}
+
+/* Kicker dots bounce on opposite beats */
+.promise-kicker::before {
+  animation: tx-bounce 1.4s ease-in-out infinite;
+}
+
+.promise-kicker::after {
+  animation: tx-bounce 1.4s ease-in-out 0.7s infinite;
+}
+
+@keyframes tx-bounce {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-5px); }
+}
+
+/* Play button sends out a ripple */
+.promise-play {
+  animation: tx-ring 2.2s ease-out infinite;
+}
+
+.promise-play:hover {
+  animation: none;
+}
+
+@keyframes tx-ring {
+  0%   { box-shadow: 0 0 0 10px rgba(255, 255, 255, 0.28), 0 0 0 10px rgba(245, 158, 11, 0.55); }
+  100% { box-shadow: 0 0 0 10px rgba(255, 255, 255, 0.28), 0 0 0 36px rgba(245, 158, 11, 0); }
+}
+
+/* Point icons pulse, footnote border changes colour */
+.home .animate-in .promise-point-icon {
+  animation: tx-icon-ring 2.8s ease-out 1.4s infinite;
+}
+
+@keyframes tx-icon-ring {
+  0%   { box-shadow: 0 0 0 0 rgba(128, 185, 77, 0.55); }
+  100% { box-shadow: 0 0 0 14px rgba(128, 185, 77, 0); }
+}
+
+.home .animate-in .promise-footnote {
+  animation: tx-border-shift 4s ease-in-out 1.5s infinite;
+}
+
+@keyframes tx-border-shift {
+  0%, 100% { border-left-color: #80b94d; }
+  50%      { border-left-color: #f59e0b; }
+}
+
+/* Caption slowly slides in the photo */
+.home .promise-visual.animate-in .promise-visual-caption {
+  animation: tx-caption 1s cubic-bezier(0.22, 1, 0.36, 1) 0.9s both;
+}
+
+@keyframes tx-caption {
+  from { opacity: 0; transform: translateY(24px); letter-spacing: 0.2em; }
+  to   { opacity: 1; transform: translateY(0); letter-spacing: 0.02em; }
+}
+
+/* ----- 5. STORIES: typewriter with a blinking caret ----- */
+.home .animate-in .split-type .tx-char {
+  animation: tx-type 0.01s steps(1) calc(0.35s + var(--c) * 0.07s) both;
+}
+
+@keyframes tx-type {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.home .split-type::after {
+  content: '';
+  display: inline-block;
+  width: 3px;
+  height: 1em;
+  margin-left: 6px;
+  vertical-align: -0.12em;
+  background: var(--hero-accent);
+  animation: tx-blink 0.8s steps(1) infinite;
+}
+
+@keyframes tx-blink {
+  50% { opacity: 0; }
+}
+
+/* Story cards float up and down in alternation */
+.home .story-container > .animate-in:nth-child(odd) {
+  animation: tx-float-a 5s ease-in-out 1.8s infinite;
+}
+
+.home .story-container > .animate-in:nth-child(even) {
+  animation: tx-float-b 6s ease-in-out 2.2s infinite;
+}
+
+.home .story-container > .animate-in:hover {
+  animation-play-state: paused;
+}
+
+@keyframes tx-float-a {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -8px; }
+}
+
+@keyframes tx-float-b {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 8px; }
+}
+
+/* ----- 6. NEWS: letters drop in, then ripple like a wave ----- */
+.home .animate-in .split-drop .tx-char {
+  animation:
+    tx-drop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) calc(0.1s + var(--c) * 0.05s) both,
+    tx-wave 3.2s ease-in-out calc(1.8s + var(--c) * 0.11s) infinite;
+}
+
+@keyframes tx-drop {
+  0%   { opacity: 0; transform: translateY(-1.3em) scale(0.6); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Uses `translate` so it never fights with the drop's `transform` */
+@keyframes tx-wave {
+  0%, 60%, 100% { translate: 0 0; }
+  30%           { translate: 0 -0.22em; }
+}
+
+/* News cards breathe slowly */
+.home .active-info3 > .animate-in {
+  animation: tx-breathe 6s ease-in-out 2s infinite;
+}
+
+.home .active-info3 > .animate-in:hover {
+  animation-play-state: paused;
+}
+
+@keyframes tx-breathe {
+  0%, 100% { scale: 1; }
+  50%      { scale: 1.015; }
+}
+
+/* ----- 7. CONTACT: letters pop with a spin, title glows ----- */
+.home .animate-in .split-pop .tx-char {
+  animation: tx-pop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) calc(0.2s + var(--c) * 0.08s) both;
+}
+
+@keyframes tx-pop {
+  0%   { opacity: 0; transform: scale(0) rotate(-35deg); }
+  70%  { opacity: 1; transform: scale(1.25) rotate(6deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+.home .animate-in .split-pop {
+  animation: tx-glow-white 3.5s ease-in-out 1.6s infinite;
+}
+
+@keyframes tx-glow-white {
+  0%, 100% { text-shadow: 0 0 0 rgba(255, 255, 255, 0); }
+  50%      { text-shadow: 0 0 22px rgba(255, 255, 255, 0.75); }
+}
+
+/* "Send Us A Message" gets an underline that draws itself */
+.home .contact-title {
+  padding-bottom: 0.35rem;
+  background: linear-gradient(#239E36, #239E36) left bottom / 0 3px no-repeat;
+}
+
+.home .animate-in .contact-title {
+  animation: tx-underline 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.8s both;
+}
+
+@keyframes tx-underline {
+  from { background-size: 0 3px; }
+  to   { background-size: 100% 3px; }
+}
+
+/* Contact details slide in from the right one by one */
+.home .address.animate-in .location,
+.home .address.animate-in .phone,
+.home .address.animate-in .time {
+  animation: tx-slide-right 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.home .address.animate-in .location { animation-delay: 0.5s; }
+.home .address.animate-in .phone    { animation-delay: 0.7s; }
+.home .address.animate-in .time     { animation-delay: 0.9s; }
+
+/* Icons wiggle every few seconds, each on its own timing */
+.home .address .icon svg {
+  transform-origin: 50% 50%;
+  animation: tx-wiggle 4s ease-in-out infinite;
+}
+
+.home .address .phone .icon svg { animation-delay: 0.8s; }
+.home .address .time .icon svg  { animation-delay: 1.6s; }
+
+@keyframes tx-wiggle {
+  0%, 70%, 100% { transform: rotate(0); }
+  75% { transform: rotate(-14deg); }
+  82% { transform: rotate(12deg); }
+  89% { transform: rotate(-8deg); }
+  95% { transform: rotate(5deg); }
+}
+
+/* ----- Reduced motion: show everything, move nothing ----- */
+@media (prefers-reduced-motion: reduce) {
+  .home .tx-char {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+
+  .home .split-type::after { animation: none; }
+
+  .each-slide.is-active .hero-title,
+  .each-slide.is-active .hero-desc,
+  .hero-dot,
+  .about-kicker i,
+  .promise-kicker::before,
+  .promise-kicker::after,
+  .promise-play,
+  .home .animate-in .log,
+  .home .animate-in .log1,
+  .home .animate-in .about-feature-copy p,
+  .home .animate-in .about-feature-item h2,
+  .home .animate-in .about-check-list span,
+  .home .animate-in .promise-point-icon,
+  .home .animate-in .promise-footnote,
+  .home .promise-visual.animate-in .promise-visual-caption,
+  .home .story-container > .animate-in,
+  .home .active-info3 > .animate-in,
+  .home .animate-in .split-pop,
+  .home .animate-in .contact-title,
+  .home .address.animate-in .location,
+  .home .address.animate-in .phone,
+  .home .address.animate-in .time,
+  .home .address .icon svg,
+  .card-container > .animate-in h1 {
+    animation: none !important;
+  }
+
+  .home .contact-title { background-size: 100% 3px; }
 }

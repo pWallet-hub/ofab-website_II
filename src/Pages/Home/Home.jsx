@@ -21,13 +21,40 @@ import kwizera from '../../assets/kwizera.jpg'
 import { Link } from 'react-router-dom';
 import { FaArrowRight, FaBookOpen, FaCheckCircle, FaFlask, FaPlay, FaUsers, FaVideo } from "react-icons/fa";
 import { HiOutlineSpeakerphone } from "react-icons/hi";
-import { useCallback, useEffect, useState } from 'react';
+import { Fragment, useCallback, useEffect, useState } from 'react';
 import { BeatLoader } from 'react-spinners';
 import { MdOutlineMyLocation } from "react-icons/md";
 import { FaPhone } from "react-icons/fa6";
 import { IoTime } from "react-icons/io5";
 import { getRecentBlogs } from '../../data/blogData';
 
+
+/*
+  Splits a heading so it can animate piece by piece.
+  - by='word' : each word is animated (rise / flip / blur effects)
+  - by='char' : each letter is animated (type / drop / pop effects)
+  The effect itself is chosen with a CSS class on the heading:
+  split-rise | split-flip | split-blur | split-type | split-drop | split-pop
+*/
+const SplitText = ({ text, by = 'word' }) => {
+  let counter = 0;
+  return (
+    <span aria-hidden='true'>
+      {text.split(' ').map((word, i, all) => (
+        <Fragment key={i}>
+          <span className='tx-word'>
+            {by === 'char'
+              ? word.split('').map((ch, j) => (
+                  <span key={j} className='tx-char' style={{ '--c': counter++ }}>{ch}</span>
+                ))
+              : <span className='tx-char' style={{ '--c': i }}>{word}</span>}
+          </span>
+          {i < all.length - 1 ? ' ' : ''}
+        </Fragment>
+      ))}
+    </span>
+  );
+};
 
 // Shared hero overlay used by every slide
 const HeroText = ({ children }) => (
@@ -38,7 +65,9 @@ const HeroText = ({ children }) => (
         Open Forum on Agricultural Biotechnology
       </span>
 
-      <h3 className='hero-title'>OFAB RWANDA CHAPTER</h3>
+      <h3 className='hero-title' aria-label='OFAB RWANDA CHAPTER'>
+        OFAB RWANDA CHAPTER
+      </h3>
       <p className='hero-desc'>{children}</p>
     </div>
   </div>
@@ -68,10 +97,6 @@ const images = [
   { url: speech, text: text3 },
 ];
 
-
-
-
-
 const stories = [
   {
     image: suc1,
@@ -95,6 +120,47 @@ link: 'https://x.com/AlexisNyandwi12/status/1922208195281330600',
   },
 ];
 
+// Delay helper: sets a CSS variable that the stylesheet uses for staggering
+const delay = (seconds) => ({ '--delay': `${seconds}s` });
+
+// Scroll-reveal hook: adds `animate-in` when elements enter the viewport
+function useScrollReveal(deps = []) {
+  useEffect(() => {
+    const root = document.querySelector('.home');
+    if (!root) return;
+
+    const targets = root.querySelectorAll('.animate-on-scroll:not(.animate-in)');
+
+    // Index text and small blocks inside each target so they stagger one after another
+    targets.forEach((target) => {
+      target
+        .querySelectorAll('h1, h2, h3, h4, p, label, #button, .location, .phone, .time, .promise-point, .promise-footnote, .about-feature-item, .about-check-list span, .promise-support-image')
+        .forEach((child, i) => child.style.setProperty('--i', Math.min(i, 8)));
+    });
+
+    if (!('IntersectionObserver' in window)) {
+      targets.forEach((el) => el.classList.add('animate-in'));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('animate-in');
+            observer.unobserve(entry.target); // animate once, stay visible
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -8% 0px' }
+    );
+
+    targets.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, deps);
+}
+
 export default function Home() {
   const [blogs, setBlogs] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -114,47 +180,25 @@ export default function Home() {
     GetBlogs();
   }, [GetBlogs]);
 
-  useEffect(() => {
-    const animatedElements = document.querySelectorAll('.animate-on-scroll:not(.animate-in)');
-    if (!('IntersectionObserver' in window)) {
-      animatedElements.forEach(element => element.classList.add('animate-in'));
-      return;
-    }
-
-    const observerOptions = {
-      threshold: 0.02,
-      rootMargin: '0px 0px 220px 0px'
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('animate-in');
-        }
-      });
-    }, observerOptions);
-
-    animatedElements.forEach(element => observer.observe(element));
-
-    return () => observer.disconnect();
-  }, [blogs]);
+  // Re-run when blog cards appear so they animate too
+  useScrollReveal([blogs, loading]);
 
   return (
     <div className='home'>
       <SlideShow images={images} />
       <div className='card-container'>
-        <div className='card animate-on-scroll' style={{ transitionDelay: '0.03s' }}>
+        <div className='card animate-on-scroll' data-anim='up' style={delay(0.05)}>
           <div className='log'><FaFlask /></div>
           <h1>Biotech Research Outreach</h1>
           <p>We play an important role in raising awareness and understanding of different Agricultural Biotechnology solutions.</p>
         </div>
 
-        <div className='card1 animate-on-scroll' style={{ transitionDelay: '0.06s' }}>
+        <div className='card1 animate-on-scroll' data-anim='up' style={delay(0.2)}>
           <div className='log1'><FaVideo /></div>
           <h1>Media Engagement</h1>
           <p>We work with the media to promote accurate, fact-based, and scientific reporting. The forum also demystifies misinformation about Agriculture Biotechnology.</p>
         </div>
-        <div className='card animate-on-scroll' style={{ transitionDelay: '0.09s' }}>
+        <div className='card animate-on-scroll' data-anim='up' style={delay(0.35)}>
           <div className='log'><HiOutlineSpeakerphone /></div>
           <h1>Public Engagement & Awareness</h1>
           <p>We engage stakeholders, including Policymakers, Farmers, Civil Society Organizations, and others, to raise awareness and appreciation of Agriculture Biotechnology's benefits to Rwanda's food system.</p>
@@ -162,7 +206,7 @@ export default function Home() {
       </div>
       <section className='about-section-band' aria-labelledby='about-heading'>
         <div className='about-goals'>
-          <div className='about-visual animate-on-scroll'>
+          <div className='about-visual animate-on-scroll' data-anim='left'>
             <img
               className='about-hero-image'
               src={group}
@@ -175,11 +219,13 @@ export default function Home() {
             </div>
           </div>
 
-          <div className='home-about-content animate-on-scroll'>
+          <div className='home-about-content animate-on-scroll' data-anim='up'>
             <span className='about-kicker'><i aria-hidden='true' />About Us</span>
-            <h1 id='about-heading' className='about-heading'>Open Forum on Agricultural Biotechnology</h1>
+            <h1 id='about-heading' className='about-heading split split-flip' aria-label='Open Forum on Agricultural Biotechnology'>
+              <SplitText text='Open Forum on Agricultural Biotechnology' />
+            </h1>
 
-            <div className='about-feature-card animate-on-scroll' style={{ transitionDelay: '0.04s' }}>
+            <div className='about-feature-card animate-on-scroll' data-anim='up' style={delay(0.1)}>
               <div className='about-feature-image'>
                 <img src={info} alt="" />
               </div>
@@ -222,7 +268,7 @@ export default function Home() {
       </section>
       <section className='promise-section-band' id='promise' aria-labelledby='promise-heading'>
         <div className='promise-layout'>
-          <div className='promise-visual animate-on-scroll'>
+          <div className='promise-visual animate-on-scroll' data-anim='left'>
             <img src={promiseImage} alt="Farmers working together in a rice field" />
             <a
               className='promise-play'
@@ -236,10 +282,12 @@ export default function Home() {
             <span className='promise-visual-caption'>Working together for a stronger food system</span>
           </div>
 
-          <div className='promise-content animate-on-scroll' style={{ transitionDelay: '0.08s' }}>
+          <div className='promise-content animate-on-scroll' data-anim='up' style={delay(0.08)}>
             <div className='promise-intro'>
               <span className='promise-kicker'>OUR PROMISE</span>
-              <h1 id='promise-heading'>Science that serves Rwanda's farmers</h1>
+              <h1 id='promise-heading' className='split split-blur' aria-label="Science that serves Rwanda's farmers">
+                <SplitText text="Science that serves Rwanda's farmers" />
+              </h1>
               <p>We champion informed conversations about agricultural biotechnology and its potential to support productive, resilient farming in Rwanda.</p>
             </div>
 
@@ -277,23 +325,27 @@ export default function Home() {
           backgroundImage: `linear-gradient(135deg, rgba(15, 23, 42, 0.68), rgba(30, 41, 59, 0.62)), url(${success})`,
         }}
       >
-        <div className='success-story animate-on-scroll'>
-          <h1 id='stories-heading' className='success-title'>SUCCESS STORIES</h1>
+        <div className='success-story animate-on-scroll' data-anim='zoom'>
+          <h1 id='stories-heading' className='success-title split split-type' aria-label='SUCCESS STORIES'>
+            <SplitText text='SUCCESS STORIES' by='char' />
+          </h1>
           <div className='story-container'>
             {stories.map((story, index) => (
               <SuccessStoryCard
                 key={index}
                 story={story}
                 className={`${index % 2 === 0 ? 'white-background' : 'green-background'} animate-on-scroll`}
-                style={{ transitionDelay: `${index * 0.08}s` }}
+                style={delay(0.25 + index * 0.18)}
               />
             ))}
           </div>
         </div>
       </section>
       <section className='news-section-band' aria-labelledby='news-heading'>
-        <div className='success-story1 animate-on-scroll'>
-          <h1 id='news-heading' className='section-title'>LATEST NEWS & UPDATES</h1>
+        <div className='success-story1 animate-on-scroll' data-anim='up'>
+          <h1 id='news-heading' className='section-title split split-drop' aria-label='LATEST NEWS & UPDATES'>
+            <SplitText text='LATEST NEWS & UPDATES' by='char' />
+          </h1>
           <div className='story-container12'>
             {loading ? (
               <div className='loading-container'>
@@ -315,7 +367,7 @@ export default function Home() {
                       link={`/blog-post/${blog?._id}`}
                       variant="latest"
                       className="animate-on-scroll"
-                      style={{ transitionDelay: `${index * 0.05}s` }}
+                      style={delay(0.15 + index * 0.15)}
                     />
                   ))}
               </div>
@@ -325,10 +377,12 @@ export default function Home() {
       </section>
 
       <section className='contact-section-band' id='contact' aria-labelledby='contact-heading'>
-        <div className='c animate-on-scroll'>
-          <h1 id='contact-heading' className='section-title'>Contact Us</h1>
+        <div className='c animate-on-scroll' data-anim='zoom'>
+          <h1 id='contact-heading' className='section-title split split-pop' aria-label='Contact Us'>
+            <SplitText text='Contact Us' by='char' />
+          </h1>
           <div className='contact1'>
-            <div className='contact animate-on-scroll' style={{ transitionDelay: '0.04s' }}>
+            <div className='contact animate-on-scroll' data-anim='left' style={delay(0.15)}>
               <h4 className='contact-title'>Send Us A Message</h4>
               <form>
                 <label>
@@ -352,7 +406,7 @@ export default function Home() {
             </div>
             <div className="vertical-line"></div>
 
-            <div className='address animate-on-scroll' style={{ transitionDelay: '0.08s' }}>
+            <div className='address animate-on-scroll' data-anim='right' style={delay(0.3)}>
               <div className='location'>
                 <div className='icon'>
                   <a href="https://goo.gl/maps/Kigali">
