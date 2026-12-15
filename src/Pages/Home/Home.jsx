@@ -13,9 +13,11 @@ import group from '../../assets/shimo.jpg'
 import suc1 from '../../assets/suc1.jpg'
 import suc2 from '../../assets/suc2.jpg'
 import suc3 from '../../assets/suc3.jpg'
+import promiseImage from '../../assets/about1.jpg'
+import kwizera from '../../assets/kwizera.jpg'
 
 import { Link } from 'react-router-dom';
-import { FaArrowRight, FaBookOpen, FaCheckCircle, FaFlask, FaUsers, FaVideo } from "react-icons/fa";
+import { FaArrowRight, FaBookOpen, FaCheckCircle, FaFlask, FaPlay, FaUsers, FaVideo } from "react-icons/fa";
 import { HiOutlineSpeakerphone } from "react-icons/hi";
 import { useCallback, useEffect, useState } from 'react';
 import { BeatLoader } from 'react-spinners';
@@ -217,21 +219,52 @@ export default function Home() {
         </div>
       </section>
       <section className='promise-section-band' id='promise' aria-labelledby='promise-heading'>
-        <div className='about1 animate-on-scroll'>
-          <h1 id='promise-heading' className='section-title'>OUR PROMISE</h1>
-          <div className='about'>
-            <iframe
-              className='about-video animate-on-scroll'
-              style={{ transitionDelay: '0.04s' }}
-              src="https://www.youtube.com/embed/BBWriPCPzOA"
-              title="YouTube video player"
-              frameBorder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen>
-            </iframe>
-            <div className='about-text animate-on-scroll' style={{ transitionDelay: '0.08s' }}>
-              <p className="justified-text">We believe that use of appropriate technology can improve agricultural productivity in Africa. We support farmers  in Africa and especially smallholder farmers in their  quest  for access to the best agricultural technology.  Better access to agricultural technologies will boost  the productivity of smallholder farmers</p>
+        <div className='promise-layout'>
+          <div className='promise-visual animate-on-scroll'>
+            <img src={promiseImage} alt="Farmers working together in a rice field" />
+            <a
+              className='promise-play'
+              href='https://www.youtube.com/watch?v=BBWriPCPzOA'
+              target='_blank'
+              rel='noopener noreferrer'
+              aria-label='Watch the OFAB Rwanda promise video on YouTube'
+            >
+              <FaPlay aria-hidden='true' />
+            </a>
+            <span className='promise-visual-caption'>Working together for a stronger food system</span>
+          </div>
+
+          <div className='promise-content animate-on-scroll' style={{ transitionDelay: '0.08s' }}>
+            <div className='promise-intro'>
+              <span className='promise-kicker'>OUR PROMISE</span>
+              <h1 id='promise-heading'>Science that serves Rwanda's farmers</h1>
+              <p>We champion informed conversations about agricultural biotechnology and its potential to support productive, resilient farming in Rwanda.</p>
             </div>
+
+            <div className='promise-details'>
+              <div className='promise-points'>
+                <article className='promise-point'>
+                  <span className='promise-point-icon'><FaFlask aria-hidden='true' /></span>
+                  <h2>Knowledge grounded in evidence</h2>
+                  <p>We share clear, research-based information so people can explore biotechnology with confidence.</p>
+                </article>
+                <article className='promise-point'>
+                  <span className='promise-point-icon'><FaUsers aria-hidden='true' /></span>
+                  <h2>Every voice in the conversation</h2>
+                  <p>We connect farmers, researchers, policymakers, media, and communities through open dialogue.</p>
+                </article>
+                <div className='promise-footnote'>
+                  <h2>Progress through partnership</h2>
+                  <p>By bringing people and perspectives together, we help make locally relevant agricultural knowledge easier to share and understand.</p>
+                </div>
+              </div>
+              <img
+                className='promise-support-image'
+                src={kwizera}
+                alt="Agricultural biotechnology stakeholders sharing ideas"
+              />
+            </div>
+
           </div>
         </div>
       </section>
