@@ -6,13 +6,15 @@ import SuccessStoryCard from '../../components/SuccessStoryCard/SuccessStoryCard
 import BlogCard from '../../components/Card/BlogCard'
 
 import happy from '../../assets/slide2.jpeg'
-import woman from '../../assets/slide1.jpeg'
+import woman from '../../assets/doctor.jpg'
 import info from '../../assets/slide3.jpeg'
 import group from '../../assets/shimo.jpg'
+import speech from '../../assets/karangwa.jpg'
 
 import suc1 from '../../assets/suc1.jpg'
 import suc2 from '../../assets/suc2.jpg'
 import suc3 from '../../assets/suc3.jpg'
+import success from '../../assets/ofab-cere.jpg'
 import promiseImage from '../../assets/about1.jpg'
 import kwizera from '../../assets/kwizera.jpg'
 
@@ -63,7 +65,7 @@ const text3 = (
 const images = [
   { url: happy, text: text1 },
   { url: woman, text: text2 },
-  { url: info, text: text3 },
+  { url: speech, text: text3 },
 ];
 
 
@@ -99,7 +101,7 @@ export default function Home() {
 
   const GetBlogs = useCallback(async () => {
     try {
-      const blogs = await getRecentBlogs(4);
+      const blogs = await getRecentBlogs(3);
       setBlogs(blogs);
     } catch (error) {
       console.error('Error fetching data:', error);
@@ -245,16 +247,16 @@ export default function Home() {
               <div className='promise-points'>
                 <article className='promise-point'>
                   <span className='promise-point-icon'><FaFlask aria-hidden='true' /></span>
-                  <h2>Knowledge grounded in evidence</h2>
+                  <h2>Evidence-led</h2>
                   <p>We share clear, research-based information so people can explore biotechnology with confidence.</p>
                 </article>
                 <article className='promise-point'>
                   <span className='promise-point-icon'><FaUsers aria-hidden='true' /></span>
-                  <h2>Every voice in the conversation</h2>
+                  <h2>Open dialogue</h2>
                   <p>We connect farmers, researchers, policymakers, media, and communities through open dialogue.</p>
                 </article>
                 <div className='promise-footnote'>
-                  <h2>Progress through partnership</h2>
+                  <h2>Progress together</h2>
                   <p>By bringing people and perspectives together, we help make locally relevant agricultural knowledge easier to share and understand.</p>
                 </div>
               </div>
@@ -268,7 +270,13 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className='stories-section-band' aria-labelledby='stories-heading'>
+      <section
+        className='stories-section-band'
+        aria-labelledby='stories-heading'
+        style={{
+          backgroundImage: `linear-gradient(135deg, rgba(15, 23, 42, 0.68), rgba(30, 41, 59, 0.62)), url(${success})`,
+        }}
+      >
         <div className='success-story animate-on-scroll'>
           <h1 id='stories-heading' className='success-title'>SUCCESS STORIES</h1>
           <div className='story-container'>
@@ -295,7 +303,7 @@ export default function Home() {
               <div className='active-info3'>
                 {blogs && blogs
                   .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
-                  .slice(0, 4)
+                  .slice(0, 3)
                   .map((blog, index) => (
                     <BlogCard
                       key={index}
@@ -303,7 +311,9 @@ export default function Home() {
                       date={blog?.publicationDate}
                       title={blog?.title}
                       excerpt={blog?.articleSummary}
+                      author={blog?.author}
                       link={`/blog-post/${blog?._id}`}
+                      variant="latest"
                       className="animate-on-scroll"
                       style={{ transitionDelay: `${index * 0.05}s` }}
                     />
