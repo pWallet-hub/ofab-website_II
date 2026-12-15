@@ -13,11 +13,13 @@ import group from '../../assets/shimo.jpg'
 import suc1 from '../../assets/suc1.jpg'
 import suc2 from '../../assets/suc2.jpg'
 import suc3 from '../../assets/suc3.jpg'
+import promiseImage from '../../assets/about1.jpg'
+import kwizera from '../../assets/kwizera.jpg'
 
 import { Link } from 'react-router-dom';
-import { FaArrowRight, FaBookOpen, FaCheckCircle, FaFlask, FaUsers, FaVideo } from "react-icons/fa";
+import { FaArrowRight, FaBookOpen, FaCheckCircle, FaFlask, FaPlay, FaUsers, FaVideo } from "react-icons/fa";
 import { HiOutlineSpeakerphone } from "react-icons/hi";
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { BeatLoader } from 'react-spinners';
 import { MdOutlineMyLocation } from "react-icons/md";
 import { FaPhone } from "react-icons/fa6";
@@ -95,7 +97,7 @@ export default function Home() {
   const [blogs, setBlogs] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  const GetBlogs = async () => {
+  const GetBlogs = useCallback(async () => {
     try {
       const blogs = await getRecentBlogs(4);
       setBlogs(blogs);
@@ -104,15 +106,22 @@ export default function Home() {
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
     GetBlogs();
+  }, [GetBlogs]);
 
-    // Modern scroll animations
+  useEffect(() => {
+    const animatedElements = document.querySelectorAll('.animate-on-scroll:not(.animate-in)');
+    if (!('IntersectionObserver' in window)) {
+      animatedElements.forEach(element => element.classList.add('animate-in'));
+      return;
+    }
+
     const observerOptions = {
-      threshold: 0.1,
-      rootMargin: '0px 0px -50px 0px'
+      threshold: 0.02,
+      rootMargin: '0px 0px 220px 0px'
     };
 
     const observer = new IntersectionObserver((entries) => {
@@ -123,29 +132,27 @@ export default function Home() {
       });
     }, observerOptions);
 
-    // Observe all sections for animations
-    const animatedElements = document.querySelectorAll('.animate-on-scroll');
     animatedElements.forEach(element => observer.observe(element));
 
     return () => observer.disconnect();
-  }, []);
+  }, [blogs]);
 
   return (
     <div className='home'>
       <SlideShow images={images} />
-      <div className='card-container animate-on-scroll'>
-        <div className='card animate-on-scroll' style={{ animationDelay: '0.1s' }}>
+      <div className='card-container'>
+        <div className='card animate-on-scroll' style={{ transitionDelay: '0.03s' }}>
           <div className='log'><FaFlask /></div>
           <h1>Biotech Research Outreach</h1>
           <p>We play an important role in raising awareness and understanding of different Agricultural Biotechnology solutions.</p>
         </div>
 
-        <div className='card1 animate-on-scroll' style={{ animationDelay: '0.3s' }}>
+        <div className='card1 animate-on-scroll' style={{ transitionDelay: '0.06s' }}>
           <div className='log1'><FaVideo /></div>
           <h1>Media Engagement</h1>
           <p>We work with the media to promote accurate, fact-based, and scientific reporting. The forum also demystifies misinformation about Agriculture Biotechnology.</p>
         </div>
-        <div className='card animate-on-scroll' style={{ animationDelay: '0.5s' }}>
+        <div className='card animate-on-scroll' style={{ transitionDelay: '0.09s' }}>
           <div className='log'><HiOutlineSpeakerphone /></div>
           <h1>Public Engagement & Awareness</h1>
           <p>We engage stakeholders, including Policymakers, Farmers, Civil Society Organizations, and others, to raise awareness and appreciation of Agriculture Biotechnology's benefits to Rwanda's food system.</p>
@@ -166,11 +173,11 @@ export default function Home() {
             </div>
           </div>
 
-          <div className='home-about-content'>
+          <div className='home-about-content animate-on-scroll'>
             <span className='about-kicker'><i aria-hidden='true' />About Us</span>
             <h1 id='about-heading' className='about-heading'>Open Forum on Agricultural Biotechnology</h1>
 
-            <div className='about-feature-card animate-on-scroll' style={{ animationDelay: '0.2s' }}>
+            <div className='about-feature-card animate-on-scroll' style={{ transitionDelay: '0.04s' }}>
               <div className='about-feature-image'>
                 <img src={info} alt="" />
               </div>
@@ -212,21 +219,52 @@ export default function Home() {
         </div>
       </section>
       <section className='promise-section-band' id='promise' aria-labelledby='promise-heading'>
-        <div className='about1 animate-on-scroll'>
-          <h1 id='promise-heading' className='section-title'>OUR PROMISE</h1>
-          <div className='about'>
-            <iframe
-              className='about-video animate-on-scroll'
-              style={{ animationDelay: '0.2s' }}
-              src="https://www.youtube.com/embed/BBWriPCPzOA"
-              title="YouTube video player"
-              frameBorder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen>
-            </iframe>
-            <div className='about-text animate-on-scroll' style={{ animationDelay: '0.4s' }}>
-              <p className="justified-text">We believe that use of appropriate technology can improve agricultural productivity in Africa. We support farmers  in Africa and especially smallholder farmers in their  quest  for access to the best agricultural technology.  Better access to agricultural technologies will boost  the productivity of smallholder farmers</p>
+        <div className='promise-layout'>
+          <div className='promise-visual animate-on-scroll'>
+            <img src={promiseImage} alt="Farmers working together in a rice field" />
+            <a
+              className='promise-play'
+              href='https://www.youtube.com/watch?v=BBWriPCPzOA'
+              target='_blank'
+              rel='noopener noreferrer'
+              aria-label='Watch the OFAB Rwanda promise video on YouTube'
+            >
+              <FaPlay aria-hidden='true' />
+            </a>
+            <span className='promise-visual-caption'>Working together for a stronger food system</span>
+          </div>
+
+          <div className='promise-content animate-on-scroll' style={{ transitionDelay: '0.08s' }}>
+            <div className='promise-intro'>
+              <span className='promise-kicker'>OUR PROMISE</span>
+              <h1 id='promise-heading'>Science that serves Rwanda's farmers</h1>
+              <p>We champion informed conversations about agricultural biotechnology and its potential to support productive, resilient farming in Rwanda.</p>
             </div>
+
+            <div className='promise-details'>
+              <div className='promise-points'>
+                <article className='promise-point'>
+                  <span className='promise-point-icon'><FaFlask aria-hidden='true' /></span>
+                  <h2>Knowledge grounded in evidence</h2>
+                  <p>We share clear, research-based information so people can explore biotechnology with confidence.</p>
+                </article>
+                <article className='promise-point'>
+                  <span className='promise-point-icon'><FaUsers aria-hidden='true' /></span>
+                  <h2>Every voice in the conversation</h2>
+                  <p>We connect farmers, researchers, policymakers, media, and communities through open dialogue.</p>
+                </article>
+                <div className='promise-footnote'>
+                  <h2>Progress through partnership</h2>
+                  <p>By bringing people and perspectives together, we help make locally relevant agricultural knowledge easier to share and understand.</p>
+                </div>
+              </div>
+              <img
+                className='promise-support-image'
+                src={kwizera}
+                alt="Agricultural biotechnology stakeholders sharing ideas"
+              />
+            </div>
+
           </div>
         </div>
       </section>
@@ -239,7 +277,7 @@ export default function Home() {
                 key={index}
                 story={story}
                 className={`${index % 2 === 0 ? 'white-background' : 'green-background'} animate-on-scroll`}
-                style={{ animationDelay: `${index * 0.2}s` }}
+                style={{ transitionDelay: `${index * 0.08}s` }}
               />
             ))}
           </div>
@@ -267,7 +305,7 @@ export default function Home() {
                       excerpt={blog?.articleSummary}
                       link={`/blog-post/${blog?._id}`}
                       className="animate-on-scroll"
-                      style={{ animationDelay: `${index * 0.1}s` }}
+                      style={{ transitionDelay: `${index * 0.05}s` }}
                     />
                   ))}
               </div>
@@ -280,7 +318,7 @@ export default function Home() {
         <div className='c animate-on-scroll'>
           <h1 id='contact-heading' className='section-title'>Contact Us</h1>
           <div className='contact1'>
-            <div className='contact animate-on-scroll' style={{ animationDelay: '0.2s' }}>
+            <div className='contact animate-on-scroll' style={{ transitionDelay: '0.04s' }}>
               <h4 className='contact-title'>Send Us A Message</h4>
               <form>
                 <label>
@@ -304,7 +342,7 @@ export default function Home() {
             </div>
             <div className="vertical-line"></div>
 
-            <div className='address animate-on-scroll' style={{ animationDelay: '0.4s' }}>
+            <div className='address animate-on-scroll' style={{ transitionDelay: '0.08s' }}>
               <div className='location'>
                 <div className='icon'>
                   <a href="https://goo.gl/maps/Kigali">
