@@ -99,14 +99,14 @@ html {
 
 /* Images: gentle zoom-out as they reveal */
 .home .about-hero-image,
-.home .promise-visual > img,
+.home .promise-photo-frame > img,
 .home .about-feature-image img {
   scale: 1.15;
   transition: scale 1.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .home .animate-on-scroll.animate-in .about-hero-image,
-.home .promise-visual.animate-in > img,
+.home .promise-visual.animate-in .promise-photo-frame > img,
 .home .animate-on-scroll.animate-in .about-feature-image img {
   scale: 1;
 }
@@ -155,7 +155,7 @@ html {
   .home .animate-on-scroll,
   .home .animate-on-scroll :is(h1, h2, h3, h4, p, .promise-point, .promise-footnote, .about-feature-item, .about-check-list span, .promise-support-image),
   .home .about-hero-image,
-  .home .promise-visual > img,
+  .home .promise-photo-frame > img,
   .home .about-feature-image img,
   .home .animate-on-scroll .log,
   .home .animate-on-scroll .log1,
@@ -197,6 +197,13 @@ html {
 .slide-container .react-slideshow-container {
   position: relative;
   z-index: 1;
+}
+
+.hero-text-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
 }
 
 .each-slide {
@@ -265,33 +272,31 @@ html {
   color: rgba(255, 255, 255, 0.9);
 }
 
-.each-slide.is-active .hero-pill {
+.hero-text-overlay .hero-pill {
   animation: hero-content-enter 0.6s ease-out 0.05s both;
 }
 
-.each-slide.is-active .hero-title {
+.hero-text-overlay .hero-title {
   animation: hero-content-enter 0.6s ease-out 0.16s both;
 }
 
-.each-slide.is-active .hero-desc {
+.hero-text-overlay .hero-desc {
   animation: hero-content-enter 0.6s ease-out 0.27s both;
 }
 
 @keyframes hero-content-enter {
   from {
     opacity: 0;
-    transform: translateY(18px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .each-slide.is-active .hero-pill,
-  .each-slide.is-active .hero-title,
-  .each-slide.is-active .hero-desc {
+  .hero-text-overlay .hero-pill,
+  .hero-text-overlay .hero-title,
+  .hero-text-overlay .hero-desc {
     animation: none;
   }
 }
@@ -391,9 +396,10 @@ html {
   background: #fff;
 }
 
-.promise-section-band {
-  width: auto;
-  margin-inline: var(--page-gutter);
+.home > .promise-section-band {
+  width: 100%;
+  max-width: none;
+  margin: 0;
   padding: 0;
   background: #f2f4d5;
 }
@@ -412,7 +418,15 @@ html {
   background: #243719;
 }
 
-.promise-visual::after {
+.promise-photo-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: #243719;
+}
+
+.promise-photo-frame::after {
   position: absolute;
   inset: 45% 0 0;
   background: linear-gradient(transparent, rgba(14, 25, 10, 0.68));
@@ -420,11 +434,12 @@ html {
   pointer-events: none;
 }
 
-.promise-visual > img {
+.promise-photo-frame > img {
   display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  min-height: 560px;
   object-fit: cover;
   object-position: center;
 }
@@ -532,40 +547,63 @@ html {
 
 .promise-details {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(280px, 1.2fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: stretch;
-  gap: 10px;
+  column-gap: 28px;
+  row-gap: 10px;
 }
 
 .promise-points {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 30px;
 }
 
 .promise-point {
-  display: grid;
+  position: relative;
+  display: flex;
+  min-height: 122px;
   min-width: 0;
-  grid-template-columns: 50px minmax(0, 1fr);
-  column-gap: 10px;
-  row-gap: 10px;
-  padding: clamp(0.9rem, 1.1vw, 1.15rem);
-  border-radius: 3px;
-  background: rgba(255, 255, 255, 0.92);
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 14px 22px 14px 80px;
+  border-radius: 0;
+  background: #fff;
   box-shadow: 0 8px 24px rgba(56, 61, 22, 0.06);
+}
+
+.promise-point::after {
+  position: absolute;
+  top: 50%;
+  right: -22px;
+  width: 44px;
+  height: 48px;
+  border-radius: 50%;
+  background: #f2f4d5;
+  content: '';
+  transform: translateY(-50%);
 }
 
 .promise-point-icon {
   display: grid;
-  width: 50px;
-  height: 50px;
-  grid-column: 1;
-  grid-row: 1;
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: -14px;
+  width: 80px;
+  height: 80px;
   place-items: center;
   border-radius: 50%;
-  background: #e8ebbb;
+  background: #e8e8ad;
   color: #287c35;
-  font-size: 1.25rem;
+  font-size: 1.4rem;
+  transform: translateY(-50%);
+}
+
+.promise-point:first-child .promise-point-icon {
+  background: #a5a64f;
+  color: #fff;
 }
 
 .promise-point h2,
@@ -579,22 +617,19 @@ html {
 
 .promise-point h2 {
   margin-bottom: 0;
-  grid-column: 2;
-  grid-row: 1;
   min-width: 0;
 }
 
 .promise-point p {
-  grid-column: 1 / -1;
-  grid-row: 2;
   font-size: 0.88rem;
   line-height: 1.5;
+  text-align: left;
 }
 
 .promise-support-image {
   display: block;
   width: 100%;
-  height: 100%;
+  height: 90%;
   min-height: 0;
   align-self: stretch;
   background: #f2f4d5;
@@ -605,6 +640,17 @@ html {
 .promise-footnote {
   padding-left: 1rem;
   border-left: 3px solid #80b94d;
+}
+
+@media (min-width: 1440px) {
+  .promise-details {
+    align-items: start;
+  }
+
+  .promise-support-image {
+    height: 400px;
+    align-self: start;
+  }
 }
 
 .stories-section-band,
@@ -636,14 +682,6 @@ html {
 
 .contact-section-band {
   background: #f3f6e8;
-}
-
-@media (min-width: 1440px) {
-  .promise-section-band {
-    max-width: 1360px;
-    margin-inline: auto;
-  }
-
 }
 
 .about-goals {
@@ -807,7 +845,7 @@ html {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.5rem;
-  margin: 2rem 0;
+  margin: 1rem 0;
 }
 
 .about-feature-item {
@@ -849,8 +887,8 @@ html {
 
 .about-bottom {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  align-items: flex-start;
+  flex-direction: column;
   gap: 1.25rem;
   margin-top: 1.25rem;
 }
@@ -1282,8 +1320,7 @@ html {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .promise-visual,
-  .promise-visual > img {
+  .promise-visual {
     min-height: 0;
     aspect-ratio: 16 / 9;
   }
@@ -1496,6 +1533,7 @@ html {
 
   .promise-support-image {
     height: auto;
+    aspect-ratio: 16 / 9;
   }
 
   .about-heading {
@@ -1522,9 +1560,6 @@ html {
     flex-direction: column;
   }
 
-  .about-check-list {
-    flex-direction: column;
-  }
 }
 
 @media (max-width: 480px) {
@@ -1606,11 +1641,6 @@ html {
   .about-bottom {
     align-items: flex-start;
     flex-direction: column;
-  }
-
-  .about-check-list {
-    flex-direction: column;
-    gap: 0.75rem;
   }
 
   .about-section-band,
@@ -1775,7 +1805,7 @@ html {
 }
 
 /* Title keeps a soft lime glow breathing after the reveal */
-.each-slide.is-active .hero-title {
+.hero-text-overlay .hero-title {
   animation:
     hero-content-enter 0.6s ease-out 0.16s both,
     tx-glow-lime 4s ease-in-out 1.6s infinite;
@@ -1797,16 +1827,9 @@ html {
   100% { box-shadow: 0 0 0 10px rgba(122, 225, 80, 0); }
 }
 
-/* Hero paragraph: slow drift so it never feels frozen */
-.each-slide.is-active .hero-desc {
-  animation:
-    hero-content-enter 0.6s ease-out 0.27s both,
-    tx-drift 7s ease-in-out 1.5s infinite;
-}
-
-@keyframes tx-drift {
-  0%, 100% { translate: 0 0; }
-  50%      { translate: 6px 0; }
+/* Hero text stays synchronized with the active slide */
+.hero-text-overlay .hero-desc {
+  animation: hero-content-enter 0.6s ease-out 0.27s both;
 }
 
 /* ----- 2. FEATURE STRIP: each card heading enters differently ----- */
@@ -1934,14 +1957,9 @@ html {
   100% { box-shadow: 0 0 0 10px rgba(255, 255, 255, 0.28), 0 0 0 36px rgba(245, 158, 11, 0); }
 }
 
-/* Point icons pulse, footnote border changes colour */
+/* Point icons keep the reference's static circular treatment */
 .home .animate-in .promise-point-icon {
-  animation: tx-icon-ring 2.8s ease-out 1.4s infinite;
-}
-
-@keyframes tx-icon-ring {
-  0%   { box-shadow: 0 0 0 0 rgba(128, 185, 77, 0.55); }
-  100% { box-shadow: 0 0 0 14px rgba(128, 185, 77, 0); }
+  animation: none;
 }
 
 .home .animate-in .promise-footnote {
@@ -2115,8 +2133,8 @@ html {
 
   .home .split-type::after { animation: none; }
 
-  .each-slide.is-active .hero-title,
-  .each-slide.is-active .hero-desc,
+  .hero-text-overlay .hero-title,
+  .hero-text-overlay .hero-desc,
   .hero-dot,
   .about-kicker i,
   .promise-kicker::before,
