@@ -269,7 +269,9 @@ export default function Home() {
       <section className='promise-section-band' id='promise' aria-labelledby='promise-heading'>
         <div className='promise-layout'>
           <div className='promise-visual animate-on-scroll' data-anim='left'>
-            <img src={promiseImage} alt="Farmers working together in a rice field" />
+            <div className='promise-photo-frame'>
+              <img src={promiseImage} alt="Farmers working together in a rice field" />
+            </div>
             <a
               className='promise-play'
               href='https://www.youtube.com/watch?v=BBWriPCPzOA'
@@ -296,12 +298,12 @@ export default function Home() {
                 <article className='promise-point'>
                   <span className='promise-point-icon'><FaFlask aria-hidden='true' /></span>
                   <h2>Evidence-led</h2>
-                  <p>We share clear, research-based information so people can explore biotechnology with confidence.</p>
+                  <p>Clear, research-based biotechnology information.</p>
                 </article>
                 <article className='promise-point'>
                   <span className='promise-point-icon'><FaUsers aria-hidden='true' /></span>
                   <h2>Open dialogue</h2>
-                  <p>We connect farmers, researchers, policymakers, media, and communities through open dialogue.</p>
+                  <p>Connecting stakeholders through open dialogue.</p>
                 </article>
                 <div className='promise-footnote'>
                   <h2>Progress together</h2>

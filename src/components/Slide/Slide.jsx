@@ -9,8 +9,6 @@ const SlideShow = ({ images }) => {
   const [activeIndex, setActiveIndex] = useState(0);
 
   const properties = {
-    duration: 4000,
-    transitionDuration: 500,
     infinite: true,
     indicators: true,
     arrows: false,
@@ -47,12 +45,14 @@ const SlideShow = ({ images }) => {
         `}
       </style>
       <Slide {...properties} onChange={handleSlideChange}>
-        {slideImages.map((image, index) => (
-          <div key={index} className={`each-slide ${index === activeIndex ? 'is-active' : ''}`} style={{ height: '100vh', width: '100vw' }}>
-            <span>{image.text}</span>
+        {slideImages.map((_, index) => (
+          <div key={index} className="each-slide" aria-hidden="true" style={{ height: '100vh', width: '100vw' }}>
           </div>
         ))}
       </Slide>
+      <div className="hero-text-overlay" key={activeIndex}>
+        {slideImages[activeIndex].text}
+      </div>
     </div>
   );
 };
