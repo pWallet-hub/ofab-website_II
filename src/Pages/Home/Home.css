@@ -312,7 +312,7 @@ html {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0;
   width: calc(100% - var(--page-gutter) - var(--page-gutter));
-  margin: -72px auto 4rem;
+  margin: -72px auto 1.5rem;
   max-width: 1360px;
   padding: 20px 16px;
   position: relative;
@@ -392,14 +392,14 @@ html {
 }
 
 .about-section-band {
-  padding: 6rem var(--page-gutter) 1rem;
+  padding: 1.5rem var(--page-gutter) 1rem;
   background: #fff;
 }
 
 .home > .promise-section-band {
   width: 100%;
   max-width: none;
-  margin: 0;
+  margin: 4.5rem 0 0;
   padding: 0;
   background: #f2f4d5;
 }
@@ -1371,7 +1371,7 @@ html {
     grid-template-columns: 1fr;
     gap: 0;
     width: calc(100% - var(--page-gutter) - var(--page-gutter));
-    margin: -48px auto 4rem;
+    margin: -48px auto 1.5rem;
     padding: 8px 16px;
   }
 
@@ -1417,7 +1417,7 @@ html {
   }
 
   .about-section-band {
-    padding: 5.5rem var(--page-gutter) 1rem;
+    padding: 1.5rem var(--page-gutter) 1rem;
   }
 
   .about {
@@ -1651,7 +1651,7 @@ html {
   }
 
   .about-section-band {
-    padding: 5.5rem var(--page-gutter) 0.75rem;
+    padding: 1.5rem var(--page-gutter) 0.75rem;
   }
 
   .story-container,
