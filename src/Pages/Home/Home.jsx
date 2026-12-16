@@ -15,7 +15,7 @@ import suc1 from '../../assets/suc1.jpg'
 import suc2 from '../../assets/suc2.jpg'
 import suc3 from '../../assets/suc3.jpg'
 import success from '../../assets/ofab-cere.jpg'
-import promiseImage from '../../assets/about1.jpg'
+import promiseImage from '../../assets/_72A2449.jpg'
 import kwizera from '../../assets/kwizera.jpg'
 
 import { Link } from 'react-router-dom';

@@ -1,10 +1,11 @@
 /* eslint-disable react/prop-types */
 import './Partner.css';
 
-const Partner = ({ logo, link }) => {
+const Partner = ({ logo, name, link, className = '' }) => {
   return (
-    <a href={link} target="_blank" rel="noopener noreferrer" className="partner">
-      <img src={logo} alt="Partner logo" className="partner-logo" />
+    <a href={link} target="_blank" rel="noopener noreferrer" className={`partner ${className}`}>
+      <img src={logo} alt={`${name} logo`} className="partner-logo" />
+      <span className="partner-name">{name}</span>
     </a>
   );
 };
