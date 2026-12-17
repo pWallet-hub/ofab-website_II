@@ -107,11 +107,7 @@ const getInitials = (name = '') =>
     .map((w) => w[0].toUpperCase())
     .join('');
 
-/* ------------------------------------------------------------------ */
-/*  Team card + profile modal                                          */
-/* ------------------------------------------------------------------ */
 
-// Defined at module level so it is not re-created on every render
 function PersonPhoto({ name, image, className }) {
   // Photos named "nopic" are the generic silhouette: show a monogram instead
   const hasPhoto = image && !String(image).toLowerCase().includes('nopic');
