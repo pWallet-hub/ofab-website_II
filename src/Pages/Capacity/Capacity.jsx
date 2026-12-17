@@ -227,6 +227,53 @@ function useScrollReveal() {
   return ref;
 }
 
+// Smooth count-up animation when the stat enters the viewport
+function CountUp({ end, suffix = '', duration = 1600 }) {
+  const [count, setCount] = useState(0);
+  const elRef = useRef(null);
+  const startedRef = useRef(false);
+
+  useEffect(() => {
+    const el = elRef.current;
+    if (!el) return undefined;
+
+    if (!('IntersectionObserver' in window)) {
+      setCount(end);
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !startedRef.current) {
+          startedRef.current = true;
+          const start = performance.now();
+
+          const tick = (now) => {
+            const progress = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            setCount(Math.round(eased * end));
+            if (progress < 1) requestAnimationFrame(tick);
+          };
+
+          requestAnimationFrame(tick);
+          observer.unobserve(el);
+        }
+      },
+      { threshold: 0.4 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [end, duration]);
+
+  return (
+    <span ref={elRef}>
+      {count}
+      {suffix}
+    </span>
+  );
+}
+
 /* ------------------------------------------------------------------ */
 /*  Component                                                          */
 /* ------------------------------------------------------------------ */
@@ -266,7 +313,7 @@ export default function Capacity() {
 
   return (
     <div className="cp-page" ref={pageRef}>
-      {/* ===== Hero (fixed background, content left-aligned) ===== */}
+      {/* ===== Hero (fixed background, staggered entrance) ===== */}
       <header className="cp-hero" style={{ backgroundImage: `url(${heroBg})` }}>
         <div className="cp-wrap cp-hero-inner">
           <span className="cp-hero-pill">
@@ -289,7 +336,7 @@ export default function Capacity() {
         </div>
       </header>
 
-      {/* ===== Marquee Ticker (main lime color) ===== */}
+      {/* ===== Marquee Ticker (main lime color, pauses on hover) ===== */}
       <div className="cp-marquee" aria-hidden="true">
         <div className="cp-marquee-track">
           {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, i) => (
@@ -378,7 +425,9 @@ export default function Capacity() {
 
           <div className="cp-impact-grid">
             <article className="cp-impact-card cp-reveal" style={delay(0.08)}>
-              <div className="cp-impact-stat">500+</div>
+              <div className="cp-impact-stat">
+                <CountUp end={500} suffix="+" />
+              </div>
               <span className="cp-col-icon is-small">
                 <Award size={18} aria-hidden="true" />
               </span>
@@ -422,7 +471,7 @@ export default function Capacity() {
       {/* ===== What Makes Our Impact Strong ===== */}
       <section className="cp-band cp-strong">
         <div className="cp-wrap cp-strong-grid">
-          <div className="cp-strong-text cp-reveal">
+          <div className="cp-strong-text cp-reveal" data-anim="left">
             <span className="cp-kicker">
               <i aria-hidden="true" />
               Who We Empower
@@ -452,7 +501,7 @@ export default function Capacity() {
             </Link>
           </div>
 
-          <div className="cp-strong-visual cp-reveal" style={delay(0.12)}>
+          <div className="cp-strong-visual cp-reveal" data-anim="right" style={delay(0.12)}>
             <div className="cp-collage-top">
               <img src={truck} alt="Modern agricultural demonstration" loading="lazy" />
               <div className="cp-float-call">
@@ -601,7 +650,7 @@ export default function Capacity() {
             )}
 
             <div className="cp-lb-frame" onClick={(e) => e.stopPropagation()}>
-              <img src={currentPhoto.src} alt={currentPhoto.alt} />
+              <img key={currentPhoto.src} src={currentPhoto.src} alt={currentPhoto.alt} />
               <div className="cp-lb-caption">
                 <span className="cp-lb-badge">{activeCollection.title}</span>
                 <p>{currentPhoto.alt}</p>
