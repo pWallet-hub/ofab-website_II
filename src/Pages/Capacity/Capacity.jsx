@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import {
+  ArrowLeft,
   ArrowUpRight,
   Award,
   BookOpen,
@@ -329,6 +330,10 @@ export default function Capacity() {
             biotechnology knowledge.
           </p>
           <div className="cp-hero-actions">
+            <Link to="/activities" className="cp-btn-ghost">
+              <ArrowLeft size={16} aria-hidden="true" />
+              Back to Activities
+            </Link>
             <a href="#collections" className="cp-btn-accent">
               Explore Collections <ArrowUpRight size={16} aria-hidden="true" />
             </a>

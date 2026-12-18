@@ -151,6 +151,36 @@
   transform: translate(2px, -2px);
 }
 
+.yt-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.7rem 1.35rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s var(--yt-ease);
+}
+
+.yt-btn-ghost:hover {
+  background: #fff;
+  color: var(--yt-deep);
+  transform: translateY(-2px);
+}
+
+.yt-btn-ghost svg {
+  transition: transform 0.25s var(--yt-ease);
+}
+
+.yt-btn-ghost:hover svg {
+  transform: translateX(-3px);
+}
+
 /* ---------- Hero ---------- */
 .yt-hero {
   position: relative;
@@ -158,8 +188,8 @@
   align-items: center;
   justify-content: flex-start;
   min-height: 92vh;
-  padding-top: 120px;
-  padding-bottom: 4.5rem;
+  padding-top: 140px;
+  padding-bottom: 6rem;
   background-color: var(--yt-deep);
   background-attachment: fixed;
   background-position: center top;
@@ -229,6 +259,10 @@
 }
 
 .yt-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
   animation: yt-hero-in 0.9s var(--yt-ease) 0.48s both;
 }
 
@@ -1146,9 +1180,9 @@
 
 @media (max-width: 680px) {
   .yt-hero {
-    min-height: 62vh;
-    padding-top: 105px;
-    padding-bottom: 3.5rem;
+    min-height: 75vh;
+    padding-top: 115px;
+    padding-bottom: 4rem;
   }
 
   .yt-band,
