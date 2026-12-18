@@ -151,6 +151,36 @@
   transform: translate(2px, -2px);
 }
 
+.cp-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.7rem 1.35rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s var(--cp-ease);
+}
+
+.cp-btn-ghost:hover {
+  background: #fff;
+  color: var(--cp-deep);
+  transform: translateY(-2px);
+}
+
+.cp-btn-ghost svg {
+  transition: transform 0.25s var(--cp-ease);
+}
+
+.cp-btn-ghost:hover svg {
+  transform: translateX(-3px);
+}
+
 /* ---------- Hero (tall + left-aligned + fixed bg image + entrance) ---------- */
 .cp-hero {
   position: relative;
@@ -229,6 +259,10 @@
 }
 
 .cp-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
   margin-bottom: 0;
   animation: cp-hero-in 0.9s var(--cp-ease) 0.48s both;
 }

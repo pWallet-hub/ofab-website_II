@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import {
+  ArrowLeft,
   ArrowUpRight,
   Award,
   CheckCircle2,
@@ -282,6 +283,10 @@ export default function Youth() {
             cassava and potato.
           </p>
           <div className="yt-hero-actions">
+            <Link to="/activities" className="yt-btn-ghost">
+              <ArrowLeft size={16} aria-hidden="true" />
+              Back to Activities
+            </Link>
             <a href="#omas-editions" className="yt-btn-accent">
               Explore OMAs Collections <ArrowUpRight size={16} aria-hidden="true" />
             </a>

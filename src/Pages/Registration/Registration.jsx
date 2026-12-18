@@ -1,15 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
+  ArrowLeft,
   ArrowRight,
   Award,
   Calendar,
   CheckCircle2,
-  ChevronRight,
   Clock,
   ExternalLink,
   Gift,
-  Home,
   Megaphone,
   MonitorSmartphone,
   Newspaper,
@@ -161,7 +160,7 @@ const TIMELINE = [
   { date: '4th August 2025', event: 'Application Opens', status: 'active' },
   { date: '2nd September 2025', event: 'Application Deadline', status: 'upcoming' },
   { date: '8th September 2025', event: 'Participant Confirmation', status: 'upcoming' },
-  { date: '12th September 2025', event: 'OMAs 2025 Celebration & Gala Dinner', status: 'upcoming' },
+  { date: '12th September 2025', event: 'OMAs Celebration & Gala Dinner', status: 'upcoming' },
 ];
 
 const CATEGORY_WINNERS = [
@@ -262,23 +261,29 @@ export default function Registration() {
           <div className="rg-wrap rg-hero-inner">
             <span className="rg-pill">
               <Trophy size={14} aria-hidden="true" />
-              Event Completed · 4th Edition
+              OFAB Rwanda Chapter · Media Awards
             </span>
 
             <h1 className="rg-hero-title">
-              4<sup>th</sup> OFAB Media Awards{' '}
-              <span className="rg-accent-text">2025 Winners</span>
+              OFAB Media Awards{' '}
+              <span className="rg-accent-text">Honorees</span>
             </h1>
 
             <p className="rg-hero-sub">
-              <strong>Kigali, 19 September 2025</strong> — The Rwanda Agriculture and Animal
-              Resources Development Board (RAB), in partnership with the Open Forum on Agricultural
-              Biotechnology (OFAB) Rwanda Chapter, celebrated outstanding journalists and digital
-              influencers for excellence in agricultural biotechnology reporting at Urban Park Hotel
-              in Kigali.
+              The Rwanda Agriculture and Animal Resources Development Board (RAB), in partnership
+              with the Open Forum on Agricultural Biotechnology (OFAB) Rwanda Chapter, celebrates
+              outstanding journalists and digital influencers for excellence in agricultural
+              biotechnology reporting.
             </p>
 
             <div className="rg-hero-actions">
+              <Link to="/activities" className="rg-btn is-ghost">
+              <span className="rg-btn-icon">
+                  <ArrowLeft size={14} aria-hidden="true" />
+                </span>
+                Back to Activities
+                
+              </Link>
               <a
                 href={GALLERY_URL}
                 target="_blank"
@@ -290,22 +295,8 @@ export default function Registration() {
                   <ExternalLink size={14} aria-hidden="true" />
                 </span>
               </a>
-              <Link to="/" className="rg-btn is-ghost">
-                Return to Home
-                <span className="rg-btn-icon">
-                  <Home size={14} aria-hidden="true" />
-                </span>
-              </Link>
             </div>
           </div>
-
-          <nav className="rg-crumbs" aria-label="Breadcrumb">
-            <div className="rg-wrap rg-crumbs-inner">
-              <Link to="/">Home</Link>
-              <ChevronRight size={13} aria-hidden="true" />
-              <span aria-current="page">OFAB Media Awards 2025</span>
-            </div>
-          </nav>
         </header>
 
         {/* Overall Winner */}
@@ -337,7 +328,7 @@ export default function Registration() {
               <div className="rg-overall-body">
                 <span className="rg-overall-label">
                   <Award size={15} aria-hidden="true" />
-                  4th Edition Grand Prize
+                  OFAB Media Awards Grand Prize
                 </span>
                 <h3>Pio Mbarushimana</h3>
                 <p className="rg-overall-org">Rwanda Broadcasting Agency</p>
@@ -452,11 +443,11 @@ export default function Registration() {
                   <strong>OFAB has promoted science-based dialogue on biotechnology</strong>{' '}
                   through its chapters across Africa, including Rwanda. The OFAB Media Awards
                   recognize ethical, professional, and impactful journalism that strengthens public
-                  understanding of biotechnology's role in food security, economic growth, and
+                  understanding of biotechnology&apos;s role in food security, economic growth, and
                   sustainable development.
                 </p>
                 <p>
-                  The 2025 edition introduced a{' '}
+                  The awards also feature a{' '}
                   <strong>Digital &amp; Social Media Influencers category</strong>, reflecting the
                   growing role of digital platforms in countering misinformation, amplifying
                   accurate narratives, and engaging younger audiences in agricultural science.
@@ -481,26 +472,6 @@ export default function Registration() {
                 <img src={winner} alt="OFAB Media Awards winners celebration" loading="lazy" />
               </div>
             </div>
-
-            <div className="rg-footer-actions rg-reveal">
-              <Link to="/" className="rg-btn is-dark">
-                Return to Home
-                <span className="rg-btn-icon">
-                  <ArrowRight size={14} aria-hidden="true" />
-                </span>
-              </Link>
-              <a
-                href={GALLERY_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rg-btn"
-              >
-                View Event Gallery
-                <span className="rg-btn-icon">
-                  <ExternalLink size={14} aria-hidden="true" />
-                </span>
-              </a>
-            </div>
           </div>
         </section>
       </div>
@@ -518,12 +489,12 @@ export default function Registration() {
         <div className="rg-wrap rg-hero-inner">
           <span className="rg-pill">
             <Sparkles size={14} aria-hidden="true" />
-            4th Edition · Open for Applications
+            Open for Applications
           </span>
 
           <h1 className="rg-hero-title">
-            OFAB Rwanda Media Awards{' '}
-            <span className="rg-accent-text">Edition 2025</span>
+            OFAB Rwanda{' '}
+            <span className="rg-accent-text">Media Awards</span>
           </h1>
 
           <p className="rg-hero-sub">
@@ -537,8 +508,8 @@ export default function Registration() {
               <div>
                 <h3>Registration Successful</h3>
                 <p>
-                  Thank you for registering for OMAs 2025. You will receive a confirmation email
-                  shortly.
+                  Thank you for registering for the OFAB Media Awards. You will receive a
+                  confirmation email shortly.
                 </p>
               </div>
             </div>
@@ -554,6 +525,12 @@ export default function Registration() {
                   <ArrowRight size={14} aria-hidden="true" />
                 </span>
               </button>
+              <Link to="/activities" className="rg-btn is-ghost">
+                Back to Activities
+                <span className="rg-btn-icon">
+                  <ArrowLeft size={14} aria-hidden="true" />
+                </span>
+              </Link>
             </div>
           )}
         </div>
@@ -629,7 +606,7 @@ export default function Registration() {
               <i aria-hidden="true" />
               Why participate
             </span>
-            <h2 className="rg-heading">Why Participate in OMAs 2025?</h2>
+            <h2 className="rg-heading">Why Participate in OMAs?</h2>
           </div>
 
           <div className="rg-benefits-grid">
@@ -743,8 +720,7 @@ export default function Registration() {
                   Rwanda.
                 </li>
                 <li>
-                  Media practitioners with work published during the eligible period (August 2024
-                  to August 2025).
+                  Media practitioners with work published during the eligible period.
                 </li>
               </ul>
             </div>
@@ -767,7 +743,7 @@ export default function Registration() {
         <div className="rg-wrap rg-cta-inner rg-reveal">
           <h2>Ready to Showcase Your Work?</h2>
           <p>
-            Don't miss this opportunity to be recognized for your contribution to agricultural
+            Don&apos;t miss this opportunity to be recognized for your contribution to agricultural
             journalism in Rwanda. Registration is free and takes just a few minutes.
           </p>
           {!registrationSuccess && (
